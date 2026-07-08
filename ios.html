@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coming to iOS — Winners</title>
+<meta name="description" content="Winners is currently under Apple's App Store review. Live on iOS shortly." />
+<link rel="icon" type="image/png" href="assets/winners-icon.png" />
+<link rel="apple-touch-icon" href="assets/winners-icon-180.png" />
+<link rel="stylesheet" href="styles.css?v=10" />
+<style>
+/* ---- page-scoped: coming-soon ---- */
+.cs-main{padding:clamp(150px,18vw,220px) 0 clamp(80px,10vw,120px);text-align:center;position:relative;z-index:1;}
+.cs-main .container{max-width:640px;margin:0 auto;}
+.cs-main .kicker{justify-content:center;}
+.cs-main .lead{margin:22px auto 0;max-width:52ch;}
+
+.cs-status{margin:38px auto 0;display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1px solid var(--line-soft);border-radius:999px;background:rgba(15,18,26,.55);backdrop-filter:blur(10px);font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
+.cs-status .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(243,182,63,.7);animation:csPulse 2.6s ease-in-out infinite;}
+.cs-status b{color:var(--txt);font-weight:400;}
+@keyframes csPulse{0%,100%{opacity:.7;box-shadow:0 0 6px rgba(243,182,63,.5);}50%{opacity:1;box-shadow:0 0 16px rgba(243,182,63,.95);}}
+@media (prefers-reduced-motion:reduce){.cs-status .dot{animation:none;}}
+
+.cs-meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:30px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
+.cs-meta a{color:var(--gold-soft);border-bottom:1px solid rgba(243,182,63,.3);transition:color .3s,border-color .3s;}
+.cs-meta a:hover{color:var(--hi);border-bottom-color:var(--gold);}
+
+.cs-actions{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* subtle backdrop glow — same signature as support page but simpler */
+.cs-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 50% 30%,rgba(243,182,63,.10),transparent 62%);animation:csBreathe 9s ease-in-out infinite;}
+@keyframes csBreathe{0%,100%{opacity:.55;}50%{opacity:1;}}
+@media (prefers-reduced-motion:reduce){.cs-glow{animation:none;opacity:.7;}}
+
+.footer{position:relative;z-index:1;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="cs-glow" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html"><img src="assets/winners-icon.png" alt="Winners" /> Winners</a>
+  <div class="links">
+    <a href="index.html#about">What it is</a>
+    <a href="index.html#courses">Courses</a>
+    <a href="index.html#sage">Sage</a>
+    <a href="index.html#discipline">Discipline</a>
+    <a href="index.html#journey">Journey</a>
+  </div>
+  <a class="cta" href="index.html#ready">Get Winners</a>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main class="cs-main">
+  <div class="container">
+    <p class="kicker reveal"><span class="ln"></span> iOS · Coming soon</p>
+    <h1 class="h-lg reveal" data-d="1">Apple is reviewing <b class="g">Winners.</b></h1>
+    <p class="lead reveal" data-d="2">The app is submitted and going through Apple's App Store review. We'll be live on iOS shortly — <span class="em">thanks for your patience.</span></p>
+
+    <div class="cs-status reveal" data-d="2"><span class="dot"></span> Status — <b>In review</b></div>
+
+    <div class="cs-meta reveal" data-d="3">
+      <span>Questions? <a href="mailto:support@winnersapp.app">support@winnersapp.app</a></span>
+    </div>
+
+    <div class="cs-actions reveal" data-d="3">
+      <a class="btn ghost" href="index.html">← Back to home</a>
+      <a class="btn ghost" href="support.html">Contact support</a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="brand"><img src="assets/winners-icon.png" alt="Winners" /><div class="wm"><b>W</b>inners</div></div>
+        <p class="tag">The game that teaches you the language of money — backed by AI and the people who've done it.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol"><h5>Product</h5><a href="index.html#about">What it is</a><a href="index.html#courses">Courses</a><a href="index.html#sage">Sage AI</a><a href="index.html#journey">The journey</a></div>
+        <div class="fcol"><h5>Company</h5><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="index.html#ready">Going live</a></div>
+        <div class="fcol"><h5>Winners</h5><span>iOS · 2026</span><span>Backed by AI</span><span>winnersapp.app</span></div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Winners — <b>the game that makes you better with money.</b></span>
+      <span>© 2026 Winners</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>

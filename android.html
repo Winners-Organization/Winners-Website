@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coming to Android — Winners</title>
+<meta name="description" content="Winners for Android is in active development — 75% complete. Live on Google Play soon." />
+<link rel="icon" type="image/png" href="assets/winners-icon.png" />
+<link rel="apple-touch-icon" href="assets/winners-icon-180.png" />
+<link rel="stylesheet" href="styles.css?v=10" />
+<style>
+/* ---- page-scoped: android status ---- */
+.and-main{padding:clamp(150px,18vw,220px) 0 clamp(80px,10vw,120px);text-align:center;position:relative;z-index:1;}
+.and-main .container{max-width:640px;margin:0 auto;}
+.and-main .kicker{justify-content:center;}
+.and-main .lead{margin:22px auto 0;max-width:54ch;}
+
+/* progress bar */
+.and-progress{margin:42px auto 0;max-width:520px;text-align:left;}
+.and-progress .lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
+.and-progress .lbl b{color:var(--gold);font-weight:500;font-size:13px;letter-spacing:.14em;}
+.and-progress .track{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);overflow:hidden;}
+.and-progress .fill{position:absolute;inset:0;width:75%;background:linear-gradient(90deg,rgba(243,182,63,.25),var(--gold) 40%,var(--gold-soft) 90%,var(--green));border-radius:999px;box-shadow:0 0 26px rgba(243,182,63,.35);transform-origin:left center;animation:andGrow 1.8s cubic-bezier(.16,1,.3,1) .3s both;}
+.and-progress .fill::after{content:'';position:absolute;top:-2px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 18px rgba(34,207,122,.9);animation:andPulse 2.4s ease-in-out infinite;}
+@keyframes andGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes andPulse{0%,100%{opacity:.75;transform:scale(1);}50%{opacity:1;transform:scale(1.2);}}
+@media (prefers-reduced-motion:reduce){.and-progress .fill{animation:none;}.and-progress .fill::after{animation:none;}}
+
+/* status milestones */
+.and-milestones{margin:34px auto 0;max-width:520px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;text-align:left;}
+.and-milestones .m{padding:14px 16px;border:1px solid var(--line-soft);border-radius:14px;background:rgba(15,18,26,.55);}
+.and-milestones .m .mk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px;}
+.and-milestones .m .mt{color:var(--txt);font-size:14px;line-height:1.4;}
+.and-milestones .m.done .mk{color:var(--green);}
+.and-milestones .m.now .mk{color:var(--gold);}
+.and-milestones .m.next .mk{color:var(--faint);}
+@media (max-width:620px){.and-milestones{grid-template-columns:1fr;}}
+
+.and-meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:34px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
+.and-meta a{color:var(--gold-soft);border-bottom:1px solid rgba(243,182,63,.3);transition:color .3s,border-color .3s;}
+.and-meta a:hover{color:var(--hi);border-bottom-color:var(--gold);}
+
+.and-actions{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* backdrop glow — green tint to differentiate from iOS gold */
+.and-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 50% 30%,rgba(34,207,122,.09),transparent 62%),radial-gradient(680px 420px at 50% 80%,rgba(243,182,63,.05),transparent 65%);animation:andBreathe 10s ease-in-out infinite;}
+@keyframes andBreathe{0%,100%{opacity:.55;}50%{opacity:1;}}
+@media (prefers-reduced-motion:reduce){.and-glow{animation:none;opacity:.7;}}
+
+.footer{position:relative;z-index:1;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="and-glow" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html"><img src="assets/winners-icon.png" alt="Winners" /> Winners</a>
+  <div class="links">
+    <a href="index.html#about">What it is</a>
+    <a href="index.html#courses">Courses</a>
+    <a href="index.html#sage">Sage</a>
+    <a href="index.html#discipline">Discipline</a>
+    <a href="index.html#journey">Journey</a>
+  </div>
+  <a class="cta" href="index.html#ready">Get Winners</a>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main class="and-main">
+  <div class="container">
+    <p class="kicker reveal"><span class="ln"></span> Android · In active development</p>
+    <h1 class="h-lg reveal" data-d="1">Android — <b class="g">coming next.</b></h1>
+    <p class="lead reveal" data-d="2">Winners for Android is being built in parallel with iOS. We're 75% of the way there — the core is done and we're polishing the last stretch before beta. <span class="em">Google Play launch is around the corner.</span></p>
+
+    <div class="and-progress reveal" data-d="2">
+      <div class="lbl"><span>Development progress</span><b>75%</b></div>
+      <div class="track"><div class="fill" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Android development 75% complete"></div></div>
+    </div>
+
+    <div class="and-milestones reveal" data-d="3">
+      <div class="m done"><span class="mk">Done</span><span class="mt">Core simulator &amp; lessons</span></div>
+      <div class="m now"><span class="mk">In progress</span><span class="mt">Sage integration &amp; polish</span></div>
+      <div class="m next"><span class="mk">Next</span><span class="mt">Play Store beta</span></div>
+    </div>
+
+    <div class="and-meta reveal" data-d="3">
+      <span>Questions? <a href="mailto:support@winnersapp.app">support@winnersapp.app</a></span>
+    </div>
+
+    <div class="and-actions reveal" data-d="3">
+      <a class="btn ghost" href="index.html">← Back to home</a>
+      <a class="btn ghost" href="ios.html">iOS status</a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="brand"><img src="assets/winners-icon.png" alt="Winners" /><div class="wm"><b>W</b>inners</div></div>
+        <p class="tag">The game that teaches you the language of money — backed by AI and the people who've done it.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol"><h5>Product</h5><a href="index.html#about">What it is</a><a href="index.html#courses">Courses</a><a href="index.html#sage">Sage AI</a><a href="index.html#journey">The journey</a></div>
+        <div class="fcol"><h5>Company</h5><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="index.html#ready">Going live</a></div>
+        <div class="fcol"><h5>Winners</h5><span>iOS · 2026</span><span>Backed by AI</span><span>winnersapp.app</span></div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Winners — <b>the game that makes you better with money.</b></span>
+      <span>© 2026 Winners</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
