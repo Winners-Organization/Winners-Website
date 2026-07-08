@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Winners</title>
+<meta name="description" content="How Winners collects, uses and protects your information — in plain English." />
+<link rel="icon" type="image/png" href="assets/winners-icon.png" />
+<link rel="apple-touch-icon" href="assets/winners-icon-180.png" />
+<link rel="stylesheet" href="styles.css?v=10" />
+<style>
+/* ---- page-scoped: legal layout ---- */
+.pg-hero{padding:clamp(150px,18vw,220px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--line-soft);}
+.pg-hero .lead{margin-top:22px;}
+.pg-meta{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;}
+.pg-meta b{color:var(--gold);font-weight:400;}
+
+.pg-body{padding:clamp(56px,7vw,96px) 0 clamp(80px,10vw,130px);}
+.pg-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(40px,6vw,90px);align-items:start;}
+
+/* mini table of contents — mirrors the ladder card */
+.pg-toc{position:sticky;top:110px;background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:26px 26px 18px;}
+.pg-toc .lh{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;}
+.pg-toc a{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line-soft);color:var(--mut);font-size:14px;transition:color .3s;}
+.pg-toc a:first-of-type{border-top:none;}
+.pg-toc a .tn{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;transition:color .3s;}
+.pg-toc a:hover{color:var(--hi);}
+.pg-toc a.active{color:var(--hi);}
+.pg-toc a.active .tn{color:var(--gold);}
+
+/* prose */
+.pg-article{max-width:70ch;}
+.pg-sec{padding:34px 0 8px;border-top:1px solid var(--line-soft);margin-top:26px;}
+.pg-sec:first-child{border-top:none;margin-top:0;padding-top:0;}
+.pg-sec h2{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:baseline;font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;color:var(--hi);margin:0 0 16px;}
+.pg-sec h2 .sn{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--gold);letter-spacing:.12em;}
+.pg-sec p{color:var(--mut);font-size:16px;line-height:1.7;margin:0 0 14px;}
+.pg-sec p b{color:var(--txt);font-weight:500;}
+.pg-sec ul{list-style:none;padding:0;margin:6px 0 16px;}
+.pg-sec ul li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line-soft);color:var(--mut);font-size:15.5px;line-height:1.6;}
+.pg-sec ul li:first-child{border-top:none;}
+.pg-sec ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.7;transform:translateY(-2px);}
+.pg-sec ul li b{color:var(--txt);font-weight:500;}
+.pg-article a{color:var(--gold-soft);border-bottom:1px solid rgba(243,182,63,.3);transition:color .3s,border-color .3s;}
+.pg-article a:hover{color:var(--hi);border-bottom-color:var(--gold);}
+
+/* contact card */
+.pg-contact{margin-top:36px;background:linear-gradient(180deg,rgba(15,18,26,.66),rgba(11,14,21,.6));border:1px solid var(--line-soft);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;}
+.pg-contact::before{content:'';position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);opacity:.5;}
+.pg-contact .ck{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.pg-contact p{margin:0 0 18px;}
+.pg-contact .legal{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:flex;gap:22px;flex-wrap:wrap;}
+.pg-contact .legal b{color:var(--mut);font-weight:400;}
+
+@media (max-width:860px){
+  .pg-grid{grid-template-columns:1fr;}
+  .pg-toc{position:relative;top:0;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html"><img src="assets/winners-icon.png" alt="Winners" /> Winners</a>
+  <div class="links">
+    <a href="index.html#about">What it is</a>
+    <a href="index.html#courses">Courses</a>
+    <a href="index.html#sage">Sage</a>
+    <a href="index.html#discipline">Discipline</a>
+    <a href="index.html#journey">Journey</a>
+  </div>
+  <a class="cta" href="index.html#ready">Get Winners</a>
+</nav>
+
+<!-- ============ PAGE HERO ============ -->
+<header class="pg-hero">
+  <div class="container">
+    <p class="kicker reveal"><span class="ln"></span> Legal</p>
+    <h1 class="h-lg reveal" data-d="1">Privacy <b>Policy</b></h1>
+    <p class="lead reveal" data-d="2">How Winners collects, uses and protects your information — written the way we teach markets: <span class="em">in plain English.</span></p>
+    <div class="pg-meta reveal" data-d="3"><span>Last updated — <b>July 8, 2026</b></span><span>Applies to the Winners iOS app</span></div>
+  </div>
+</header>
+
+<!-- ============ BODY ============ -->
+<main class="pg-body">
+  <div class="container">
+    <div class="pg-grid">
+
+      <aside class="pg-toc reveal" aria-label="On this page">
+        <div class="lh">On this page</div>
+        <a href="#overview"><span class="tn">01</span> Overview</a>
+        <a href="#collect"><span class="tn">02</span> What we collect</a>
+        <a href="#use"><span class="tn">03</span> How we use it</a>
+        <a href="#sage-ai"><span class="tn">04</span> Sage &amp; AI</a>
+        <a href="#sharing"><span class="tn">05</span> Sharing</a>
+        <a href="#retention"><span class="tn">06</span> Retention &amp; deletion</a>
+        <a href="#choices"><span class="tn">07</span> Your choices</a>
+        <a href="#age"><span class="tn">08</span> Age requirement</a>
+        <a href="#changes"><span class="tn">09</span> Changes</a>
+        <a href="#contact"><span class="tn">10</span> Contact</a>
+      </aside>
+
+      <article class="pg-article">
+
+        <section class="pg-sec reveal" id="overview">
+          <h2><span class="sn">01</span> Overview</h2>
+          <p>Winners ("<b>we</b>", "<b>us</b>") is a market-education game for iOS, published by <b>[COMPANY LEGAL NAME]</b>. This policy explains what personal information we collect when you use the Winners app, why we collect it, who we share it with, and the choices you have.</p>
+          <p><b>The short version.</b> We collect the identity you sign in with, the preferences you give us during onboarding, and a record of your learning and practice progress so we can save it and sync it across your devices. We run <b>no advertising</b>, we do <b>not</b> track you across other apps or websites, and we do <b>not</b> sell your data. The simulator uses <b>virtual currency only</b> — we never connect to your bank, hold real funds, or place real trades. You can delete your account and all associated data at any time from within the app.</p>
+          <p>This policy applies to the Winners iOS app. This marketing website (winnersapp.app) is a static page: visiting it does not require an account, and we do not collect personal information through it.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="collect">
+          <h2><span class="sn">02</span> What we collect</h2>
+          <p><b>Account identity.</b> When you create an account with <b>Sign in with Apple</b>, Apple gives us a unique user identifier and, depending on your choice, your name (shared once, at first sign-up) and either your email address or an Apple private-relay ("Hide My Email") forwarding address. We never receive your Apple password.</p>
+          <p><b>Onboarding preferences.</b> Your stated learning goal, experience level, areas of interest (such as stocks or crypto), and how many minutes per day you want to practice.</p>
+          <p><b>Profile.</b> An optional display name and a customizable avatar you build in the app.</p>
+          <p><b>Activity you create as you play.</b> Linked to your account, we store your course and lesson progress, quiz attempts, practice-simulator activity (virtual positions, virtual balances, and simulated profit or loss — always virtual currency, never real funds), badges and tier progression, your streak and activity calendar, discipline and consistency metrics, and your WIN token balance and reward history. <b>WIN tokens are in-app reward points with no monetary value</b> — they cannot be purchased, withdrawn, or exchanged for money.</p>
+          <p><b>Technical data.</b> The basic technical data needed to run the app and keep your account secure. When the app shows live prices, charts, or asset icons, your device requests that content from third-party market-data and content providers; those providers see your device's IP address and request details, but <b>not</b> your account information.</p>
+          <p><b>What we do not collect.</b> We do not collect your location, contacts, photo library (other than a single chart image you deliberately choose to send to Sage for analysis — see §04), camera, microphone, or health data. We do <b>not</b> use advertising identifiers (such as IDFA), we do <b>not</b> track you across other companies' apps or websites, and we show <b>no</b> App Tracking Transparency prompt because we perform no such tracking.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="use">
+          <h2><span class="sn">03</span> How we use it</h2>
+          <ul>
+            <li><span><b>Run the app.</b> Create and secure your account; save, sync and display your progress, simulator activity, rewards and streaks across your devices.</span></li>
+            <li><span><b>Coach you in context.</b> Power and personalize the Sage coaching experience from your own in-app data.</span></li>
+            <li><span><b>Notifications you asked for.</b> If you grant permission, we register a push token via Apple's Push Notification service so we can send you a daily market brief and occasional educational nudges (capped per day, controllable in the app). You can turn notifications off at any time in iOS Settings.</span></li>
+            <li><span><b>Support &amp; safety.</b> Provide help when you write in, keep the app secure, prevent abuse, and meet our legal obligations.</span></li>
+          </ul>
+          <p>We do <b>not</b> use your information for advertising, and we do <b>not</b> sell it.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="sage-ai">
+          <h2><span class="sn">04</span> Sage &amp; AI</h2>
+          <p>Sage is an <b>educational</b> AI coach. When you chat with Sage, ask it to read a chart image, or request a market or trade review, the content you send (your message, an uploaded chart screenshot, or a short summary of your own practice data) is transmitted to our AI processing provider, <b>Anthropic</b>, under our API keys, solely to generate that response and return it to you.</p>
+          <ul>
+            <li><span>Sage conversations are <b>stateless by design</b>: we do <b>not</b> retain your chat messages or uploaded chart images on our servers as a stored record, and they are <b>not</b> used to train AI models.</span></li>
+            <li><span>Your recent conversation history is kept <b>only on your device</b>, in encrypted local storage, so you can continue a conversation. Deleting the app, or clearing the conversation, removes it.</span></li>
+            <li><span>Sage provides <b>educational analysis only</b> and displays an "educational, not financial advice" notice. It is not a licensed adviser and does not provide personalized real-money investment advice.</span></li>
+          </ul>
+        </section>
+
+        <section class="pg-sec reveal" id="sharing">
+          <h2><span class="sn">05</span> Sharing</h2>
+          <p>We do <b>not</b> sell your personal information. We share it only with the service providers needed to run the app, each under contract and only for the purposes above:</p>
+          <ul>
+            <li><span><b>Apple</b> — for Sign in with Apple and push-notification delivery.</span></li>
+            <li><span><b>Supabase</b> — our backend, database and authentication provider (hosting your account and progress data).</span></li>
+            <li><span><b>Anthropic</b> — AI processing for Sage, as described in §04.</span></li>
+            <li><span><b>Market-data and content providers</b> — which your device contacts for prices, charts and icons (they receive your IP address, not your account data).</span></li>
+          </ul>
+          <p>We may also disclose information if required by law or to protect our users or others, and as part of a business transfer (such as a merger or acquisition), with notice to you where required.</p>
+          <p>The app and this website may link to third-party services that have their own privacy policies — including, where available, an external regulated brokerage or live-trading site. Winners does not operate those services, does not process real-money trades, and is not responsible for their content or privacy practices. Once you leave, this policy no longer applies; please read the privacy policy of any site you visit.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="retention">
+          <h2><span class="sn">06</span> Retention &amp; deletion</h2>
+          <p>We keep your personal information for as long as your account is active or as needed to provide the app. You can <b>delete your account and all associated data at any time in the app</b> (Settings → Delete Account); doing so removes your account and the personal data linked to it, and anonymizes operational telemetry, except where we must retain limited records for legal, accounting or security reasons. Data stored locally on your device is removed when you delete the app.</p>
+          <p><b>International transfers.</b> We and our service providers may process and store your information in countries other than the one you live in, including where our backend infrastructure is located. Where required by applicable law, we put appropriate safeguards in place for such transfers. By using the app, you understand your information may be transferred to and processed in those locations.</p>
+          <p><b>Security.</b> We protect your information using industry-standard measures, including encryption of data in transit (TLS), securely hashed credentials, database row-level security (so each user can only access their own data), and encrypted on-device storage for sensitive local content such as Sage conversations. No method of transmission or storage is completely secure, but we work to protect your information and to address vulnerabilities promptly.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="choices">
+          <h2><span class="sn">07</span> Your choices</h2>
+          <p>Subject to your local law, you may ask us to access, correct, export, delete or restrict the use of your personal information, and object to certain processing. You can exercise any of these — or ask a question — by emailing <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a>.</p>
+          <ul>
+            <li><span><b>EEA / UK users</b> have rights under the GDPR and UK GDPR (access, rectification, erasure, restriction, portability, objection, and the right to complain to a supervisory authority). Our legal bases are performance of a contract, our legitimate interests in a secure and functional app, your consent (for example, notifications, which you can withdraw at any time), and compliance with legal obligations.</span></li>
+            <li><span><b>California users</b> have rights under the CCPA/CPRA (to know, delete, correct, and opt out of any "sale" or "sharing" — which we do not do for advertising).</span></li>
+            <li><span><b>Users in other countries</b>, including Iraq and the UAE, may have additional rights under local data-protection law and can contact us to exercise them.</span></li>
+          </ul>
+        </section>
+
+        <section class="pg-sec reveal" id="age">
+          <h2><span class="sn">08</span> Age requirement</h2>
+          <p>The app is intended for users <b>18 years of age or older</b> and is not directed to children. We do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has provided us personal information, contact <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a> and we will delete it.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="changes">
+          <h2><span class="sn">09</span> Changes</h2>
+          <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top and, for material changes, provide a more prominent notice in the app or by email. Your continued use of the app after an update means you accept the revised policy.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="contact">
+          <h2><span class="sn">10</span> Contact</h2>
+          <div class="pg-contact">
+            <span class="ck">Questions about your data?</span>
+            <p>We answer privacy questions directly — no bots, no runaround. Email <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a>, or head to support for anything else.</p>
+            <a class="btn ghost" href="support.html">Contact support</a>
+            <div class="legal">
+              <span><b>[COMPANY LEGAL NAME]</b></span>
+              <span>Governing law — <b>[COUNTRY / JURISDICTION]</b></span>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="brand"><img src="assets/winners-icon.png" alt="Winners" /><div class="wm"><b>W</b>inners</div></div>
+        <p class="tag">The game that teaches you the language of money — backed by AI and the people who've done it.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol"><h5>Product</h5><a href="index.html#about">What it is</a><a href="index.html#courses">Courses</a><a href="index.html#sage">Sage AI</a><a href="index.html#journey">The journey</a></div>
+        <div class="fcol"><h5>Company</h5><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="index.html#ready">Going live</a></div>
+        <div class="fcol"><h5>Winners</h5><span>iOS · 2026</span><span>Backed by AI</span><span>winnersapp.app</span></div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Winners — <b>the game that makes you better with money.</b></span>
+      <span>© 2026 Winners</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // toc scrollspy
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.pg-toc a'));
+  var secs = tocLinks.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        tocLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+      }
+    });
+  }, { threshold: 0, rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(function (s) { spy.observe(s); });
+})();
+</script>
+</body>
+</html>
