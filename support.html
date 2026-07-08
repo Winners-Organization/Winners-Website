@@ -35,22 +35,42 @@
 .sup-hero .kicker{justify-content:center;}
 .sup-hero .lead{margin:22px auto 0;}
 
-/* primary contact card */
-.sup-card{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,56px);align-items:center;
+/* primary contact card + form */
+.sup-card{max-width:860px;margin:0 auto;display:block;
   background:linear-gradient(180deg,rgba(15,18,26,.66),rgba(11,14,21,.6));border:1px solid var(--line-soft);border-radius:24px;
   padding:clamp(30px,4vw,52px);backdrop-filter:blur(14px);box-shadow:0 34px 90px rgba(0,0,0,.45);position:relative;overflow:hidden;}
 .sup-card::before{content:'';position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);opacity:.5;}
 .sup-card .sk{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px;}
 .sup-card h2{font-weight:500;font-size:clamp(24px,2.8vw,34px);color:var(--hi);letter-spacing:-.015em;line-height:1.1;margin:0 0 12px;}
-.sup-card p{color:var(--mut);font-size:16px;line-height:1.65;margin:0;max-width:44ch;}
-.sup-card .sup-note{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:22px;display:flex;align-items:center;gap:10px;}
+.sup-card > p{color:var(--mut);font-size:16px;line-height:1.65;margin:0;max-width:52ch;}
+.sup-card .sup-note{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:26px;display:flex;align-items:center;gap:10px;}
 .sup-card .sup-note .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(34,207,122,.7);}
-.sup-cta{display:flex;flex-direction:column;align-items:center;gap:16px;}
+
+/* form fields */
+.sup-form{display:flex;flex-direction:column;gap:16px;margin:26px 0 0;position:relative;}
+.sup-form .fields{display:flex;flex-direction:column;gap:16px;}
+.sup-form .row{display:flex;flex-direction:column;gap:6px;}
+.sup-form label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
+.sup-form input,.sup-form textarea{width:100%;background:rgba(11,14,21,.55);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;color:var(--txt);font-family:inherit;font-size:15.5px;line-height:1.5;text-align:left;transition:border-color .3s,background .3s,box-shadow .3s;}
+.sup-form input:focus,.sup-form textarea:focus{outline:none;border-color:rgba(243,182,63,.55);background:rgba(11,14,21,.85);box-shadow:0 0 0 3px rgba(243,182,63,.08);}
+.sup-form input::placeholder,.sup-form textarea::placeholder{color:var(--faint);}
+.sup-form textarea{resize:vertical;min-height:130px;font-family:inherit;}
+.sup-form .honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
+.sup-form .actions{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px;flex-wrap:wrap;}
+.sup-form .actions .fallback{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);}
+.sup-form .actions .fallback a{color:var(--gold-soft);border-bottom:1px solid rgba(243,182,63,.3);transition:color .3s,border-color .3s;}
+.sup-form .actions .fallback a:hover{color:var(--hi);border-bottom-color:var(--gold);}
+.sup-form button[type="submit"]{border:0;cursor:pointer;font-family:inherit;}
+.sup-form button[disabled]{opacity:.55;cursor:progress;}
+.sup-form .status{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:2px;min-height:14px;}
+.sup-form .status.err{color:var(--red);}
+.sup-form .status.ok{color:var(--green);}
+.sup-form.sent .fields,.sup-form.sent .actions{display:none;}
+.sup-form.sent .status.ok{font-size:14px;letter-spacing:.04em;text-transform:none;color:var(--txt);line-height:1.65;padding:20px 0 6px;}
+
 @media (max-width:760px){
-  .sup-card{grid-template-columns:1fr;text-align:center;}
-  .sup-card p{margin:0 auto;}
-  .sup-card .sup-note{justify-content:center;}
-  .sup-cta{width:100%;}
+  .sup-form .actions{flex-direction:column-reverse;align-items:stretch;}
+  .sup-form .actions .fallback{text-align:center;}
 }
 
 /* faq */
@@ -115,15 +135,28 @@
   <div class="container">
 
     <div class="sup-card reveal" data-d="1">
-      <div>
-        <span class="sk">The fastest way</span>
-        <h2>Email the team directly.</h2>
-        <p>Tell us what's going on — include your device and iOS version if it's a bug, and we'll take it from there.</p>
-        <div class="sup-note"><span class="dot"></span> We aim to reply within 24–48 hours</div>
-      </div>
-      <div class="sup-cta">
-        <a class="btn primary" href="mailto:support@winnersapp.app"><span class="lbl">Email support</span><span class="arr">↗</span></a>
-      </div>
+      <span class="sk">The fastest way</span>
+      <h2>Send us a message.</h2>
+      <p>Tell us what's going on — include your device and iOS version if it's a bug — and we'll reply to the email you leave here.</p>
+      <form class="sup-form" id="contactForm" novalidate>
+        <div class="fields">
+          <div class="row">
+            <label for="cfEmail">Your email</label>
+            <input type="email" id="cfEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="row">
+            <label for="cfMsg">Message</label>
+            <textarea id="cfMsg" name="message" placeholder="What's going on?" required rows="5"></textarea>
+          </div>
+          <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit"><span class="lbl">Send message</span><span class="arr">↗</span></button>
+          <span class="fallback">Or email <a href="mailto:support@winnersapp.app">support@winnersapp.app</a></span>
+        </div>
+        <div class="status" id="cfStatus" role="status" aria-live="polite"></div>
+      </form>
+      <div class="sup-note"><span class="dot"></span> We aim to reply within 24–48 hours</div>
     </div>
 
     <div class="sup-faq">
@@ -246,11 +279,54 @@
     d.addEventListener('toggle', function () { if (d.open) nudge(1100); });
   });
   // ...and turns reassuring green when you reach out
-  var mail = document.querySelector('.sup-cta .btn.primary');
-  if (mail && orbApi) {
-    mail.addEventListener('mouseenter', function () { orbApi.set({ mood: 'bullish', intensity: 82 }); });
-    mail.addEventListener('mouseleave', function () { orbApi.set({ mood: 'neutral', intensity: 56 }); });
-    mail.addEventListener('click', function () { if (!reduce) orbApi.zap(); });
+  var sendBtn = document.querySelector('.sup-form button[type="submit"]');
+  if (sendBtn && orbApi) {
+    sendBtn.addEventListener('mouseenter', function () { orbApi.set({ mood: 'bullish', intensity: 82 }); });
+    sendBtn.addEventListener('mouseleave', function () { orbApi.set({ mood: 'neutral', intensity: 56 }); });
+  }
+
+  // contact form → FormSubmit.co (ajax, no backend)
+  var form = document.getElementById('contactForm');
+  if (form) {
+    var statusEl = document.getElementById('cfStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var btn = form.querySelector('button[type="submit"]');
+      var lbl = btn.querySelector('.lbl');
+      var oldLbl = lbl ? lbl.textContent : '';
+      btn.disabled = true;
+      if (lbl) lbl.textContent = 'Sending…';
+      statusEl.className = 'status'; statusEl.textContent = '';
+      if (orbApi && !reduce) orbApi.set({ thinking: true });
+      var email = form.email.value.trim();
+      fetch('https://formsubmit.co/ajax/appwinners0@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          message: form.message.value.trim(),
+          _subject: 'New message from winnersapp.app',
+          _template: 'table',
+          _captcha: 'false',
+          _honey: form._honey ? form._honey.value : ''
+        })
+      })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function () {
+        form.classList.add('sent');
+        statusEl.className = 'status ok';
+        statusEl.textContent = 'Message sent — we will reply to ' + email + ' within 24–48 hours.';
+        if (orbApi && !reduce) { orbApi.set({ mood: 'bullish', intensity: 82, thinking: false }); orbApi.zap(); }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        if (lbl) lbl.textContent = oldLbl;
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Something went wrong. Try again, or email support@winnersapp.app.';
+        if (orbApi && !reduce) orbApi.set({ thinking: false });
+      });
+    });
   }
 
   // ---- drifting dust field (whole page, very sparse) ----
