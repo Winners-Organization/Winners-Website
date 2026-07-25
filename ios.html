@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Coming to iOS — Winners</title>
-<meta name="description" content="Winners is currently under Apple's App Store review. Live on iOS shortly." />
+<title>Launching on iOS — Winners</title>
+<meta name="description" content="Winners has been approved by Apple's App Store — launching this week." />
 <link rel="icon" type="image/png" href="assets/winners-icon.png" />
 <link rel="apple-touch-icon" href="assets/winners-icon-180.png" />
 <link rel="stylesheet" href="styles.css?v=10" />
@@ -16,10 +16,13 @@
 .cs-main .lead{margin:22px auto 0;max-width:52ch;}
 
 .cs-status{margin:38px auto 0;display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1px solid var(--line-soft);border-radius:999px;background:rgba(15,18,26,.55);backdrop-filter:blur(10px);font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
-.cs-status .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(243,182,63,.7);animation:csPulse 2.6s ease-in-out infinite;}
+.cs-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(34,207,122,.75);animation:csPulse 2.2s ease-in-out infinite;}
 .cs-status b{color:var(--txt);font-weight:400;}
-@keyframes csPulse{0%,100%{opacity:.7;box-shadow:0 0 6px rgba(243,182,63,.5);}50%{opacity:1;box-shadow:0 0 16px rgba(243,182,63,.95);}}
+@keyframes csPulse{0%,100%{opacity:.75;box-shadow:0 0 6px rgba(34,207,122,.5);}50%{opacity:1;box-shadow:0 0 18px rgba(34,207,122,.95);}}
 @media (prefers-reduced-motion:reduce){.cs-status .dot{animation:none;}}
+
+/* confetti canvas — celebratory burst on load */
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none;}
 
 .cs-meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:30px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
 .cs-meta a{color:var(--gold-soft);border-bottom:1px solid rgba(243,182,63,.3);transition:color .3s,border-color .3s;}
@@ -38,6 +41,7 @@
 <body>
 <div class="grain"></div>
 <div class="cs-glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
@@ -55,11 +59,11 @@
 <!-- ============ MAIN ============ -->
 <main class="cs-main">
   <div class="container">
-    <p class="kicker reveal"><span class="ln"></span> iOS · Coming soon</p>
-    <h1 class="h-lg reveal" data-d="1">Apple is reviewing <b class="g">Winners.</b></h1>
-    <p class="lead reveal" data-d="2">The app is submitted and going through Apple's App Store review. We'll be live on iOS shortly — <span class="em">thanks for your patience.</span></p>
+    <p class="kicker reveal"><span class="ln"></span> iOS · Approved by Apple</p>
+    <h1 class="h-lg reveal" data-d="1">We got the <b class="g">green light.</b></h1>
+    <p class="lead reveal" data-d="2">Winners has been approved by Apple's App Store review. We're pressing publish this week — <span class="em">the App Store link goes live any moment.</span></p>
 
-    <div class="cs-status reveal" data-d="2"><span class="dot"></span> Status — <b>In review</b></div>
+    <div class="cs-status reveal" data-d="2"><span class="dot"></span> Status — <b>Approved · Launching</b></div>
 
     <div class="cs-meta reveal" data-d="3">
       <span>Questions? <a href="mailto:support@winnersapp.app">support@winnersapp.app</a></span>
@@ -104,6 +108,98 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // ---- confetti burst on load ----
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canvas = document.getElementById('confetti');
+  if (canvas && !reduce) {
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0;
+    function resize() {
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var colors = ['#f3b63f', '#f7c863', '#22cf7a', '#ff5a6a', '#e9e6dc', '#f8f6ee'];
+    var pieces = [];
+    var start = performance.now();
+    var EMIT_MS = 3800; // keep emitting for ~4s
+    var t0 = start;
+
+    function makePiece(fromTop) {
+      var side = Math.random();
+      // most fall from above; small share bursts from lower edges for depth
+      var x, y, vx, vy;
+      if (fromTop || side < 0.85) {
+        x = Math.random() * w;
+        y = -20 - Math.random() * 60;
+        vx = (Math.random() - 0.5) * 3.4;
+        vy = 2 + Math.random() * 3;
+      } else if (side < 0.925) {
+        x = -20; y = h * 0.55 + Math.random() * h * 0.35;
+        vx = 3 + Math.random() * 3; vy = -3 - Math.random() * 3;
+      } else {
+        x = w + 20; y = h * 0.55 + Math.random() * h * 0.35;
+        vx = -(3 + Math.random() * 3); vy = -3 - Math.random() * 3;
+      }
+      pieces.push({
+        x: x, y: y, vx: vx, vy: vy,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.04 + Math.random() * 0.05,
+        size: 5 + Math.random() * 6,
+        aspect: 0.4 + Math.random() * 0.5,
+        color: colors[(Math.random() * colors.length) | 0],
+        born: performance.now(),
+        life: 3800 + Math.random() * 2400
+      });
+    }
+
+    // initial burst
+    for (var i = 0; i < 90; i++) makePiece(true);
+    // trickle
+    var trickle = setInterval(function () {
+      if (performance.now() - start > EMIT_MS) { clearInterval(trickle); return; }
+      for (var k = 0; k < 4; k++) makePiece(false);
+    }, 90);
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      var now = performance.now();
+      for (var i = pieces.length - 1; i >= 0; i--) {
+        var p = pieces[i];
+        var age = now - p.born;
+        if (age > p.life || p.y > h + 60) { pieces.splice(i, 1); continue; }
+        p.vy += 0.055;               // gravity
+        p.vx *= 0.995;               // air drag
+        p.wobble += p.wobbleSpeed;
+        p.x += p.vx + Math.sin(p.wobble) * 0.6;
+        p.y += p.vy;
+        p.rot += p.vr;
+        var fadeStart = p.life * 0.7;
+        var alpha = age > fadeStart ? Math.max(0, 1 - (age - fadeStart) / (p.life - fadeStart)) : 1;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -(p.size * p.aspect) / 2, p.size, p.size * p.aspect);
+        ctx.restore();
+      }
+      if (pieces.length > 0 || performance.now() - start < EMIT_MS) {
+        requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
 })();
 </script>
 </body>
