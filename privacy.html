@@ -19,7 +19,7 @@
 .pg-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(40px,6vw,90px);align-items:start;}
 
 /* mini table of contents — mirrors the ladder card */
-.pg-toc{position:sticky;top:110px;background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:26px 26px 18px;}
+.pg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto;background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:26px 26px 18px;}
 .pg-toc .lh{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;}
 .pg-toc a{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line-soft);color:var(--mut);font-size:14px;transition:color .3s;}
 .pg-toc a:first-of-type{border-top:none;}
@@ -80,7 +80,7 @@
     <p class="kicker reveal"><span class="ln"></span> Legal</p>
     <h1 class="h-lg reveal" data-d="1">Privacy <b>Policy</b></h1>
     <p class="lead reveal" data-d="2">How Winners collects, uses and protects your information — written the way we teach markets: <span class="em">in plain English.</span></p>
-    <div class="pg-meta reveal" data-d="3"><span>Last updated — <b>July 8, 2026</b></span><span>Applies to the Winners iOS app</span></div>
+    <div class="pg-meta reveal" data-d="3"><span>Effective date — <b>1 November 2026</b></span><span>Applies to the Winners iOS app · version 1.2</span></div>
   </div>
 </header>
 
@@ -91,109 +91,143 @@
 
       <aside class="pg-toc reveal" aria-label="On this page">
         <div class="lh">On this page</div>
-        <a href="#overview"><span class="tn">01</span> Overview</a>
-        <a href="#collect"><span class="tn">02</span> What we collect</a>
-        <a href="#use"><span class="tn">03</span> How we use it</a>
-        <a href="#sage-ai"><span class="tn">04</span> Sage &amp; AI</a>
-        <a href="#sharing"><span class="tn">05</span> Sharing</a>
-        <a href="#retention"><span class="tn">06</span> Retention &amp; deletion</a>
-        <a href="#choices"><span class="tn">07</span> Your choices</a>
-        <a href="#age"><span class="tn">08</span> Age requirement</a>
-        <a href="#changes"><span class="tn">09</span> Changes</a>
-        <a href="#contact"><span class="tn">10</span> Contact</a>
+        <a href="#who-we-are"><span class="tn">01</span> Who we are</a>
+        <a href="#the-short-version"><span class="tn">02</span> The short version</a>
+        <a href="#information-you-provide"><span class="tn">03</span> Information you provide</a>
+        <a href="#information-created-as-you-use-the-app"><span class="tn">04</span> Information created as you use the App</a>
+        <a href="#information-collected-automatically"><span class="tn">05</span> Information collected automatically</a>
+        <a href="#ai-features-sage"><span class="tn">06</span> AI features (Sage)</a>
+        <a href="#notifications"><span class="tn">07</span> Notifications</a>
+        <a href="#purchases-winners-pro"><span class="tn">08</span> Purchases (Winners Pro)</a>
+        <a href="#how-we-use-your-information"><span class="tn">09</span> How we use your information</a>
+        <a href="#legal-bases-eea-uk-users"><span class="tn">10</span> Legal bases (EEA / UK users)</a>
+        <a href="#how-we-share-information"><span class="tn">11</span> How we share information</a>
+        <a href="#links-to-other-services"><span class="tn">12</span> Links to other services</a>
+        <a href="#data-retention"><span class="tn">13</span> Data retention</a>
+        <a href="#your-choices-and-rights"><span class="tn">14</span> Your choices and rights</a>
+        <a href="#security"><span class="tn">15</span> Security</a>
+        <a href="#children-s-privacy"><span class="tn">16</span> Children's privacy</a>
+        <a href="#international-data-transfers"><span class="tn">17</span> International data transfers</a>
+        <a href="#changes-to-this-policy"><span class="tn">18</span> Changes to this policy</a>
       </aside>
 
       <article class="pg-article">
 
-        <section class="pg-sec reveal" id="overview">
-          <h2><span class="sn">01</span> Overview</h2>
-          <p>Winners ("<b>we</b>", "<b>us</b>") is a market-education game for iOS, published by <b>Winners</b>. This policy explains what personal information we collect when you use the Winners app, why we collect it, who we share it with, and the choices you have.</p>
-          <p><b>The short version.</b> We collect the identity you sign in with, the preferences you give us during onboarding, and a record of your learning and practice progress so we can save it and sync it across your devices. We run <b>no advertising</b>, we do <b>not</b> track you across other apps or websites, and we do <b>not</b> sell your data. The simulator uses <b>virtual currency only</b> — we never connect to your bank, hold real funds, or place real trades. You can delete your account and all associated data at any time from within the app.</p>
-          <p>This policy applies to the Winners iOS app. This marketing website (winnersapp.app) is a static page: visiting it does not require an account, and we do not collect personal information through it.</p>
+        <section class="pg-sec reveal" id="who-we-are">
+          <h2><span class="sn">01</span> Who we are</h2>
+          <p>Winners teaches trading and investing concepts through gamified lessons, quizzes, a risk-free practice simulator that uses virtual money, and Sage, an AI mentor (the "App").</p>
+          <p>Winners is published on the App Store by <b>Mamdouh Alkubaisy</b> (the developer of record), who is the party responsible for your information under this policy. Contact: <b><a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a></b>.</p>
+          <p>This policy covers the App only. Our website (winnersapp.app) and any third-party sites you open through links have their own privacy policies.</p>
         </section>
 
-        <section class="pg-sec reveal" id="collect">
-          <h2><span class="sn">02</span> What we collect</h2>
-          <p><b>Account identity.</b> When you create an account with <b>Sign in with Apple</b>, Apple gives us a unique user identifier and, depending on your choice, your name (shared once, at first sign-up) and either your email address or an Apple private-relay ("Hide My Email") forwarding address. We never receive your Apple password.</p>
-          <p><b>Onboarding preferences.</b> Your stated learning goal, experience level, areas of interest (such as stocks or crypto), and how many minutes per day you want to practice.</p>
-          <p><b>Profile.</b> An optional display name and a customizable avatar you build in the app.</p>
-          <p><b>Activity you create as you play.</b> Linked to your account, we store your course and lesson progress, quiz attempts, practice-simulator activity (virtual positions, virtual balances, and simulated profit or loss — always virtual currency, never real funds), badges and tier progression, your streak and activity calendar, discipline and consistency metrics, and your WIN token balance and reward history. <b>WIN tokens are in-app reward points with no monetary value</b> — they cannot be purchased, withdrawn, or exchanged for money.</p>
-          <p><b>Technical data.</b> The basic technical data needed to run the app and keep your account secure. When the app shows live prices, charts, or asset icons, your device requests that content from third-party market-data and content providers; those providers see your device's IP address and request details, but <b>not</b> your account information.</p>
-          <p><b>What we do not collect.</b> We do not collect your location, contacts, photo library (other than a single chart image you deliberately choose to send to Sage for analysis — see §04), camera, microphone, or health data. We do <b>not</b> use advertising identifiers (such as IDFA), we do <b>not</b> track you across other companies' apps or websites, and we show <b>no</b> App Tracking Transparency prompt because we perform no such tracking.</p>
+        <section class="pg-sec reveal" id="the-short-version">
+          <h2><span class="sn">02</span> The short version</h2>
+          <p>You sign in with Apple. We store your onboarding answers and a record of your learning and practice activity with your account, so Sage can coach you from your real numbers and so we can choose which notifications to send you. Sage's replies are generated by Anthropic from what you send it and a snapshot of your account. The simulator uses virtual money only — we never connect to a bank or broker, hold real funds, or place real trades.</p>
+          <p>We do not show ads in the App, we do not sell your data, and we do not track you across other companies' apps or websites. We do advertise Winners on the App Store, and we record which of our Apple Search Ads campaigns led to an install so we can measure our own marketing. You can delete your account and its data at any time in the App.</p>
         </section>
 
-        <section class="pg-sec reveal" id="use">
-          <h2><span class="sn">03</span> How we use it</h2>
-          <ul>
-            <li><span><b>Run the app.</b> Create and secure your account; save, sync and display your progress, simulator activity, rewards and streaks across your devices.</span></li>
-            <li><span><b>Coach you in context.</b> Power and personalize the Sage coaching experience from your own in-app data.</span></li>
-            <li><span><b>Notifications you asked for.</b> If you grant permission, we register a push token via Apple's Push Notification service so we can send you a daily market brief and occasional educational nudges (capped per day, controllable in the app). You can turn notifications off at any time in iOS Settings.</span></li>
-            <li><span><b>Support &amp; safety.</b> Provide help when you write in, keep the app secure, prevent abuse, and meet our legal obligations.</span></li>
-          </ul>
-          <p>We do <b>not</b> use your information for advertising, and we do <b>not</b> sell it.</p>
+        <section class="pg-sec reveal" id="information-you-provide">
+          <h2><span class="sn">03</span> Information you provide</h2>
+          <p><b>Account.</b> You sign in with Sign in with Apple. Apple gives us a unique identifier for you and either your email address or an Apple "Hide My Email" relay address. If you choose to share your name with Apple when you first sign up, we save it as your display name and Sage may use it to address you. We never receive a password.</p>
+          <p><b>Onboarding answers.</b> Your learning goal, experience level, trading interests, how many minutes a day you want to practise, what has held you back so far, and how you heard about Winners. These are saved with your account. All except "how you heard about Winners" are used to personalise Sage and your learning plan; "how you heard about Winners" is kept only for our own marketing analysis, is never sent to Anthropic, and only your first answer is kept.</p>
+          <p><b>Avatar.</b> A cartoon avatar built from style choices you pick in the App — never a photo.</p>
+          <p><b>Images you choose for chart analysis.</b> If you pick an image for Sage to analyse, that image is sent through our servers to Anthropic and is not stored by us. Please avoid images that show personal or real account details.</p>
         </section>
 
-        <section class="pg-sec reveal" id="sage-ai">
-          <h2><span class="sn">04</span> Sage &amp; AI</h2>
-          <p>Sage is an <b>educational</b> AI coach. When you chat with Sage, ask it to read a chart image, or request a market or trade review, the content you send (your message, an uploaded chart screenshot, or a short summary of your own practice data — such as <b>course progress, quiz scores, and simulated virtual trades</b>), together with your display name so Sage can address you, is transmitted to our AI processing provider, <b>Anthropic</b>, under our API keys, solely to generate that response and return it to you. Your <b>email address, Apple ID, account identifiers, device identifiers, and payment information are never shared</b> with the AI provider.</p>
-          <ul>
-            <li><span>Sage conversations are <b>stateless by design</b>: we do <b>not</b> retain your chat messages or uploaded chart images on our servers as a stored record, and they are <b>not</b> used to train AI models.</span></li>
-            <li><span>Your recent conversation history is kept <b>only on your device</b>, in encrypted local storage, so you can continue a conversation. Deleting the app, or clearing the conversation, removes it.</span></li>
-            <li><span>Sage provides <b>educational analysis only</b> and displays an "educational, not financial advice" notice. It is not a licensed adviser and does not provide personalized real-money investment advice.</span></li>
-          </ul>
+        <section class="pg-sec reveal" id="information-created-as-you-use-the-app">
+          <h2><span class="sn">04</span> Information created as you use the App</h2>
+          <p><b>Stored with your account on our servers:</b> your course and lesson completions; your practice trades (asset, side, size, prices, stop-loss and take-profit, result and times) and your practice balance, which is counted in WIN tokens; a progress summary (this week's habit score, habit streak, a "mindset rating", number of habits, lessons completed, learning streak, and the local days on which your streak becomes at risk and ends); your learning plan's next reminder day, plan day and next step; your notification choices and a record of the notifications we have sent you; your margin demo account (balance in practice dollars, open and closed demo trades, fills, margin events and any ticket numbers); your vote in Sage's Lab; and a "last used the App" time.</p>
+          <p><b>Kept only on your device:</b> quiz results, badges and tier, your WIN wallet total and reward history, your habit names and daily check-ins, your activity calendar, Sage tips you have seen, and your Sage conversation history. These leave your device only in summary form (for example the habit score above) or not at all.</p>
+          <p>WIN tokens and practice dollars are in-app practice currencies with no monetary value. They cannot be bought on their own, withdrawn, or exchanged for money.</p>
+          <p><b>Restoring on another device.</b> Learning progress and spot-simulator trades are not currently restored on a new device or after you sign out; your server copy is used by Sage, the trade review and notifications. Your margin demo account is kept on our server and is restored on any device you sign in on.</p>
         </section>
 
-        <section class="pg-sec reveal" id="sharing">
-          <h2><span class="sn">05</span> Sharing</h2>
-          <p>We do <b>not</b> sell your personal information. We share it only with the service providers needed to run the app, each under contract and only for the purposes above:</p>
-          <ul>
-            <li><span><b>Apple</b> — for Sign in with Apple and push-notification delivery.</span></li>
-            <li><span><b>Supabase</b> — our backend, database and authentication provider (hosting your account and progress data).</span></li>
-            <li><span><b>Anthropic</b> — AI processing for Sage, as described in §04.</span></li>
-            <li><span><b>Market-data and content providers</b> — which your device contacts for prices, charts and icons (they receive your IP address, not your account data).</span></li>
-          </ul>
-          <p>We may also disclose information if required by law or to protect our users or others, and as part of a business transfer (such as a merger or acquisition), with notice to you where required.</p>
-          <p>The app and this website may link to third-party services that have their own privacy policies — including, where available, an external regulated brokerage or live-trading site. Winners does not operate those services, does not process real-money trades, and is not responsible for their content or privacy practices. Once you leave, this policy no longer applies; please read the privacy policy of any site you visit.</p>
+        <section class="pg-sec reveal" id="information-collected-automatically">
+          <h2><span class="sn">05</span> Information collected automatically</h2>
+          <p><b>Technical data</b> needed to run the App and keep your account secure. Our hosting provider also keeps standard request and sign-in logs (which may include your IP address) for a limited period.</p>
+          <p><b>Install attribution (Apple Ads).</b> When you first open the App with an account, iOS gives the App an attribution token, which our server sends to Apple's attribution service. Apple tells us whether your install came from one of our Apple Search Ads campaigns and, if it did, the campaign, ad group and keyword, whether it was a download or re-download, your country or region, and the ad click date. We store Apple's answer with your account and use it only to measure our own advertising — which ads and keywords bring users who go on to learn, trade or subscribe. We may share aggregate results of that analysis (never individual records) with the partners who fund our advertising. This data is not used to target ads to you, is not sold, and is not sent to Anthropic. There is no advertising identifier (IDFA) involved and we do not track you across other apps or websites. Apple's answer is also recorded for existing users the first time they open version 1.2 or later.</p>
+          <p><b>Time zone and country.</b> We do not collect precise location. We may learn your country or region (from Apple Ads attribution) and your time-zone offset (from the streak and plan reminder days above), which we use only to time reminders and to measure our marketing.</p>
+          <p><b>Product analytics (our own servers).</b> During onboarding the App records which onboarding screens you reach, whether Sign in with Apple failed (no reason), the app version and the UTC time. Before you sign in these events carry only a random per-attempt identifier; after you sign in, three further events (reaching the Pro offer, reaching the notification card, finishing onboarding) are linked to your account. They never contain your answers, free text, prices, device identifiers, email or IP address. We use them only to understand where people stop during onboarding. They are kept on our own servers for 90 days and are not shared with anyone. Events recorded before sign-in are not linked to your account and are therefore not removed by Delete Account; they expire after 90 days.</p>
+          <p><b>Market data.</b> Prices and charts are fetched by our servers from market-data providers (Binance, Alpaca, Yahoo Finance and, for gold, OKX) using only the asset symbol; none of your information is sent to them. Asset logos are loaded directly by your device from public image services (jsDelivr, Parqet, CoinGecko), which receive your IP address and the logo requested, but no account information.</p>
         </section>
 
-        <section class="pg-sec reveal" id="retention">
-          <h2><span class="sn">06</span> Retention &amp; deletion</h2>
-          <p>We keep your personal information for as long as your account is active or as needed to provide the app. You can <b>delete your account and all associated data at any time in the app</b> (Settings → Delete Account); doing so removes your account and the personal data linked to it, and anonymizes operational telemetry, except where we must retain limited records for legal, accounting or security reasons. Data stored locally on your device is removed when you delete the app.</p>
-          <p><b>International transfers.</b> We and our service providers may process and store your information in countries other than the one you live in, including where our backend infrastructure is located. Where required by applicable law, we put appropriate safeguards in place for such transfers. By using the app, you understand your information may be transferred to and processed in those locations.</p>
-          <p><b>Security.</b> We protect your information using industry-standard measures, including encryption of data in transit (TLS), securely hashed credentials, database row-level security (so each user can only access their own data), and encrypted on-device storage for sensitive local content such as Sage conversations. No method of transmission or storage is completely secure, but we work to protect your information and to address vulnerabilities promptly.</p>
+        <section class="pg-sec reveal" id="ai-features-sage">
+          <h2><span class="sn">06</span> AI features (Sage)</h2>
+          <p>Sage is our in-app AI mentor. Its replies are generated by <b>Anthropic</b>, our AI processing provider, under our API keys. <b>Before Sage first sends anything about you to Anthropic, the App asks for your permission.</b></p>
+          <p><b>What is sent to Anthropic.</b> For chat and "Ask Sage" questions: your message and up to 24 recent messages of that conversation. For chart analysis: only the image you chose, or the price data of the chart on screen — no account information. For chat, Brief questions and trade reviews (reviews run once you have closed at least 3 practice trades): a snapshot of your account prepared by our server, which includes your display name if you shared it; your onboarding answers (never "how you heard about Winners") and join date; your course progress; your practice balance, open positions, closed-trade statistics, your 15 latest trades and a 30-day profit calendar; your progress-summary scores; whether you meet the requirements for our website suggestion (below); and, with chat messages, whether you are a Winners Pro or free subscriber alongside that day's market notes from Sage's Desk. Sage sees a margin demo trade only if you send a question about it. We never send your email address or account ID.</p>
+          <p><b>What Anthropic does with it.</b> Under our commercial agreement, Anthropic does not use what we send to train its models and may retain it only for a limited period for safety monitoring, under its own terms.</p>
+          <p><b>What we keep.</b> We do not store your messages or images on our servers. Your recent conversation history is kept only on your device, in encrypted storage excluded from backups, and is removed when you start a new conversation, sign out, delete your account or delete the App. We keep short-lived usage records (which AI feature you used and when, for 7 days; model, text volume and estimated cost, for 90 days) to enforce fair-use limits and control costs.</p>
+          <p><b>Sage's Desk and daily content.</b> Sage's Desk, Goldminer, the daily market brief and the market "pulse" are generated from market data only and are the same for every user; no personal data is involved. If you vote in Sage's Lab, your vote is stored with your account. If you open the optional "Leave Sage a note" page, your vote (but not your name or account ID) is included in the link.</p>
+          <p><b>Website suggestion.</b> When you reach certain learning milestones (currently 2 completed courses, 5 closed practice trades and 3 profitable ones), the App unlocks a card to our website's "When you're ready" section and Sage may occasionally mention our website. That section includes information about third-party brokers; Winners may receive a commission if you open an account through a link there. Sage is educational only — it is not financial advice and never places trades.</p>
         </section>
 
-        <section class="pg-sec reveal" id="choices">
-          <h2><span class="sn">07</span> Your choices</h2>
-          <p>Subject to your local law, you may ask us to access, correct, export, delete or restrict the use of your personal information, and object to certain processing. You can exercise any of these — or ask a question — by emailing <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a>.</p>
-          <ul>
-            <li><span><b>EEA / UK users</b> have rights under the GDPR and UK GDPR (access, rectification, erasure, restriction, portability, objection, and the right to complain to a supervisory authority). Our legal bases are performance of a contract, our legitimate interests in a secure and functional app, your consent (for example, notifications, which you can withdraw at any time), and compliance with legal obligations.</span></li>
-            <li><span><b>California users</b> have rights under the CCPA/CPRA (to know, delete, correct, and opt out of any "sale" or "sharing" — which we do not do for advertising).</span></li>
-            <li><span><b>Users in other countries</b>, including Iraq and the UAE, may have additional rights under local data-protection law and can contact us to exercise them.</span></li>
-          </ul>
+        <section class="pg-sec reveal" id="notifications">
+          <h2><span class="sn">07</span> Notifications</h2>
+          <p>If you allow them, we send push notifications: a daily market brief; market alerts when major economic figures are released (Pro subscribers also receive medium-impact alerts); chart-pattern alerts once you have completed a course; coaching reminders about your practice trades and learning streak; learning-plan reminders; and margin alerts when your demo account closes a trade or reaches a margin call. We choose them using your learning progress, practice trades, streak, plan and subscription status. If you turn on Sage's Desk countdown alert, your device schedules local reminders before a market release and shows a Lock Screen countdown; to start and update that countdown we also store your device's Live Activity push tokens with your account while the alert is on, and remove them when you turn it off, sign out, or within about 36 hours after each release.</p>
+          <p>You can turn each type off in the App (Settings → Notifications) or turn all notifications off in iOS Settings. Apple's permission dialog is shown only after you say yes on an in-app card or tap "Turn on" in Settings. We store your device's notification token, your choices, and a record of the notifications sent to you.</p>
         </section>
 
-        <section class="pg-sec reveal" id="age">
-          <h2><span class="sn">08</span> Age requirement</h2>
-          <p>The app is intended for users <b>18 years of age or older</b> and is not directed to children. We do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has provided us personal information, contact <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a> and we will delete it.</p>
+        <section class="pg-sec reveal" id="purchases-winners-pro">
+          <h2><span class="sn">08</span> Purchases (Winners Pro)</h2>
+          <p>If you subscribe to Winners Pro, Apple processes the payment and we never see your payment details. We receive from Apple, and store with your account, your subscription status (including refunds), product, Apple transaction identifier and renewal or expiry dates, so we can unlock Pro features. Your account identifier is included in each purchase made while signed in so Apple's notices can be matched to your account. <b>Deleting your account does not cancel your subscription</b> — cancel it in your Apple ID settings.</p>
         </section>
 
-        <section class="pg-sec reveal" id="changes">
-          <h2><span class="sn">09</span> Changes</h2>
-          <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top and, for material changes, provide a more prominent notice in the app or by email. Your continued use of the app after an update means you accept the revised policy.</p>
+        <section class="pg-sec reveal" id="how-we-use-your-information">
+          <h2><span class="sn">09</span> How we use your information</h2>
+          <p>To create and secure your account; to save and display your progress and practice activity; to let Sage coach you from your own data; to personalise the learning experience and your plan; to choose and send the notifications you have allowed; to unlock Pro features; to analyse how the App is used, including activity linked to accounts, in order to improve it and to measure our own marketing; to provide support; to keep the App secure and prevent abuse; and to meet our legal obligations. We do not show third-party ads, do not use your data to target ads, and do not sell or share it with advertisers.</p>
         </section>
 
-        <section class="pg-sec reveal" id="contact">
-          <h2><span class="sn">10</span> Contact</h2>
-          <div class="pg-contact">
-            <span class="ck">Questions about your data?</span>
-            <p>We answer privacy questions directly — no bots, no runaround. Email <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a>, or head to support for anything else.</p>
-            <a class="btn ghost" href="support.html">Contact support</a>
-            <div class="legal">
-              <span><b>Winners</b></span>
-            </div>
-          </div>
+        <section class="pg-sec reveal" id="legal-bases-eea-uk-users">
+          <h2><span class="sn">10</span> Legal bases (EEA / UK users)</h2>
+          <p>Where the GDPR or UK GDPR applies: performance of a contract (your account, progress, Sage, Pro features); our legitimate interests (security, improving the App, measuring our own advertising, choosing notifications); your consent (device notifications, and Sage's processing by Anthropic — both can be withdrawn at any time); and legal obligations.</p>
         </section>
+
+        <section class="pg-sec reveal" id="how-we-share-information">
+          <h2><span class="sn">11</span> How we share information</h2>
+          <p>We do not sell your personal information. We share it only as needed to run the App: <b>Supabase</b>, our backend and authentication provider, hosts our database, sign-in, logs and backups; <b>Apple</b>, for Sign in with Apple, App Store purchases, push-notification delivery and Apple Ads attribution; <b>Anthropic</b>, which generates Sage's replies from what we send (see above); and the public image services your device contacts for asset logos. Aggregate marketing results may be shared with the partners who fund our advertising. We may also disclose information if required by law or to protect our users, and as part of a business transfer, with notice to you. We require our service providers to protect your information at least as well as this policy does.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="links-to-other-services">
+          <h2><span class="sn">12</span> Links to other services</h2>
+          <p>The App and our website link to third-party websites and services with their own privacy policies, including news publishers, economic-event sources and brokers. Once you leave the App, this policy no longer applies.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="data-retention">
+          <h2><span class="sn">13</span> Data retention</h2>
+          <p>AI usage records are kept 7 days and cost records up to 90 days (your account identifier is removed from them when you delete your account). Onboarding analytics events are kept 90 days. Countdown push tokens are removed within about 36 hours of each release. Everything else linked to your account is kept until you delete it; we do not currently delete accounts for inactivity. Our hosting provider keeps operational logs and database backups for a limited period (currently 7 days on our plan), and some logs may be retained after deletion. Data on your device is removed when you sign out or delete your account, except a few device-level settings not linked to your account; delivered notifications stay in Notification Center until you clear them, and backups you make of your device may still contain App data.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="your-choices-and-rights">
+          <h2><span class="sn">14</span> Your choices and rights</h2>
+          <p>You can delete your account and its data at any time in the App (Settings → Delete Account) or by emailing <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a>. Deletion removes your account records from our systems; it does not cancel an active Apple subscription, cannot recall data already processed by Anthropic, and does not reach backups until they expire. You can withdraw Sage's permission or turn off notifications at any time in the App or iOS Settings, and you can ask us to access, correct, export or restrict your data.</p>
+          <p>EEA and UK users have rights under the GDPR (access, rectification, erasure, restriction, portability, objection, and to complain to a supervisory authority). California users have rights under the CCPA/CPRA (to know, delete, correct, and opt out of "sale" or "sharing" — which we do not do). Contact <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a> to exercise any of these.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="security">
+          <h2><span class="sn">15</span> Security</h2>
+          <p>Encryption in transit, Sign in with Apple (no passwords), on-device encryption for Sage history, and database access rules so each user can reach only their own records. No system is completely secure, but we work to protect your information and address vulnerabilities promptly.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="children-s-privacy">
+          <h2><span class="sn">16</span> Children's privacy</h2>
+          <p>The App is rated 18+ and is intended for adults. We do not knowingly collect personal information from anyone under 18; if you believe we have, contact <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a> and we will delete it.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="international-data-transfers">
+          <h2><span class="sn">17</span> International data transfers</h2>
+          <p>Our servers are hosted in the European Union (Frankfurt, Germany). Anthropic processes Sage requests in the United States. Where required, we rely on appropriate safeguards such as standard contractual clauses for such transfers.</p>
+        </section>
+
+        <section class="pg-sec reveal" id="changes-to-this-policy">
+          <h2><span class="sn">18</span> Changes to this policy</h2>
+          <p>We will revise the effective date when we change this policy and give more prominent notice in the App for material changes. If we add new data collection, we will update this policy first.</p>
+        </section>
+
+        <div class="pg-contact reveal">
+          <span class="ck">Questions about your data?</span>
+          <p>Email <a href="mailto:privacy@winnersapp.app">privacy@winnersapp.app</a>, or head to support for anything else.</p>
+          <a class="btn ghost" href="support.html">Contact support</a>
+        </div>
 
       </article>
     </div>
