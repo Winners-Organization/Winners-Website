@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Go live with Winners: open your FP Markets account and copy Goldminer (Winners Algo)</title>
+<meta name="description" content="Two steps: open an FP Markets account through Winners, then copy Goldminer (Winners Algo), our fully automated gold strategy on MT5." />
+<meta name="theme-color" content="#060605" />
+<meta name="robots" content="index, follow" />
+<link rel="icon" type="image/png" href="assets/winners-icon.png" />
+<link rel="apple-touch-icon" href="assets/winners-icon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+:root{
+  --bg:#060605;--bg2:#0b0a08;--card:#100f0c;--card2:#16140f;
+  --txt:#ece8dc;--hi:#fbf8ef;--mut:#9d9886;--faint:#6b6656;
+  --gold:#f3b63f;--gold2:#f7c863;--green:#22cf7a;
+  --line:rgba(255,240,200,.11);--line2:rgba(255,240,200,.06);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  --serif:ui-serif,"New York","Newsreader",Georgia,serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:var(--gold);color:#140e02}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.k{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+.k .n{color:var(--faint);letter-spacing:.1em}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--gold)}
+.h1{font-weight:700;font-size:clamp(42px,5.6vw,82px);line-height:.98;letter-spacing:-.04em;color:var(--hi)}
+.h1 .serif{display:block;font-size:.8em;margin-top:.08em;background:linear-gradient(180deg,#ffdc92 10%,var(--gold) 55%,#c78b1d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.h2{font-weight:700;font-size:clamp(32px,4.2vw,56px);line-height:1.03;letter-spacing:-.03em;color:var(--hi);text-wrap:balance}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--mut);line-height:1.62;max-width:50ch}
+.disc{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.68);padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line2)}
+.disc b{color:var(--txt);font-weight:600}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15.5px;padding:17px 26px;border-radius:40px;transition:transform .5s var(--ease),box-shadow .5s,background .3s,border-color .3s;min-height:56px;text-align:center}
+.btn-gold{color:#1a1204;background:linear-gradient(180deg,#ffd57f,var(--gold) 60%,#e2a12b);box-shadow:0 12px 40px rgba(243,182,63,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 56px rgba(243,182,63,.48),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn .ar{width:28px;height:28px;border-radius:50%;background:#1a1204;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none;transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:rotate(45deg)}
+.btn-ghost{border:1px solid var(--line);color:var(--hi)}
+.btn-ghost:hover{border-color:rgba(243,182,63,.6);background:rgba(243,182,63,.06)}
+.btn-dark{color:var(--hi);background:#1b1913;border:1px solid rgba(243,182,63,.4)}
+.btn-dark:hover{background:#221f17;border-color:var(--gold);transform:translateY(-2px)}
+.btn-dark .ar{background:var(--gold);color:#1a1204}
+
+/* top bar */
+.top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1160px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 9px 9px 16px;border-radius:999px;background:rgba(12,11,9,.6);border:1px solid var(--line2);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--hi)}
+.brand img{width:26px;height:26px}
+.top-steps{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.top-steps a{padding:7px 12px;border-radius:20px;transition:background .3s,color .3s}
+.top-steps a:hover{background:rgba(255,255,255,.05);color:var(--hi)}
+.top-steps i{width:14px;height:1px;background:var(--line)}
+.top .btn{min-height:40px;padding:9px 16px;font-size:13px}
+@media(max-width:760px){.top-steps{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 60% at 72% 45%,rgba(243,182,63,.10),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;position:relative}
+.hero .lead{margin-top:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.stage canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.agents{position:absolute;inset:0;pointer-events:none}
+.agents i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgba(243,182,63,.18);border:1px solid rgba(243,182,63,.35);transition:background .35s,box-shadow .35s,transform .35s var(--ease)}
+.agents i.on{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 12px rgba(247,200,99,.9);transform:scale(1.25)}
+.agents svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.agents svg line{stroke:rgba(243,182,63,0);stroke-width:1;transition:stroke .4s}
+.agents svg line.on{stroke:rgba(243,182,63,.22)}
+.stage-cap{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap;background:rgba(10,9,7,.7);border:1px solid var(--line2);border-radius:30px;padding:8px 14px}
+.stage-cap b{color:var(--gold2);font-weight:500;min-width:2.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.stage-cap.done{border-color:rgba(243,182,63,.55);color:var(--hi)}
+.ill{position:absolute;right:4%;top:6%;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+@media(max-width:900px){.hero{padding-top:100px}.hero-grid{grid-template-columns:1fr}.stage{order:-1;max-width:400px}}
+
+/* two steps */
+.steps{padding:clamp(80px,10vw,140px) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head .lead{margin-top:20px}
+.pair{display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch}
+.link-card{position:relative;border-radius:30px;padding:clamp(26px,3vw,40px);background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);display:flex;flex-direction:column;gap:18px;overflow:hidden;isolation:isolate}
+.link-card.first{border-color:rgba(243,182,63,.35);box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(243,182,63,.08)}
+.link-card.first::before{content:'';position:absolute;top:0;left:30px;right:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.link-card::after{content:'';position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(243,182,63,.13),transparent 70%);z-index:-1}
+.lc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lc-num{font-size:64px;font-weight:200;letter-spacing:-.05em;line-height:.8;color:var(--gold)}
+.link-card h3{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.025em;color:var(--hi);line-height:1.08}
+.link-card p{color:var(--mut);font-size:15.5px}
+.link-card p b{color:var(--txt);font-weight:600}
+.lc-meta{display:flex;flex-wrap:wrap;gap:8px}
+.link-card .btn{width:100%}
+.lc-why{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--mut);padding-top:16px;border-top:1px solid var(--line2)}
+.lc-why svg{flex:none;width:18px;height:18px;color:var(--gold);margin-top:2px}
+.connector{display:flex;align-items:center;justify-content:center;position:relative}
+.connector::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,rgba(243,182,63,.5),rgba(243,182,63,.15))}
+.connector span{position:relative;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid rgba(243,182,63,.45);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px}
+.later{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px dashed rgba(243,182,63,.45);border-radius:20px;padding:5px 10px;white-space:nowrap}
+.done-tag{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#062b17;background:var(--green);border-radius:20px;padding:5px 10px}
+.link-card.is-done .done-tag{display:inline-block}
+@media(max-width:900px){.pair{grid-template-columns:1fr;gap:0}.connector{height:56px}.connector::before{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(rgba(243,182,63,.5),rgba(243,182,63,.15))}.connector span{transform:rotate(90deg)}}
+
+/* banner band */
+.band{padding:0 0 clamp(80px,10vw,130px)}
+.band-inner{display:flex;flex-direction:column;align-items:center;gap:14px}
+.band a{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.55);transition:transform .6s var(--ease),border-color .4s}
+.band a:hover{transform:translateY(-4px);border-color:rgba(243,182,63,.45)}
+.band img{width:100%;height:auto}
+.band .disc{max-width:970px}
+.band-k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+
+/* guide */
+.guide{padding:clamp(80px,10vw,140px) 0;background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.guide-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}
+.guide-side{position:sticky;top:110px}
+.prog{margin-top:34px;display:flex;align-items:center;gap:18px}
+.ring{width:92px;height:92px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:rgba(255,255,255,.07)}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--hi)}
+.prog p{color:var(--mut);font-size:14.5px}
+.prog p b{color:var(--hi);display:block;font-size:16px}
+.reset{font-size:12.5px;color:var(--faint);margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+.help{margin-top:26px;font-size:14px;color:var(--mut);padding:16px 18px;border-radius:16px;border:1px dashed var(--line)}
+.help b{color:var(--hi)}
+.tasks{display:flex;flex-direction:column;gap:12px}
+.task{border-radius:22px;background:var(--card);border:1px solid var(--line2);transition:border-color .4s,background .4s}
+.task.open{border-color:rgba(243,182,63,.3);background:linear-gradient(165deg,var(--card2),var(--card))}
+.task.done{border-color:rgba(34,207,122,.28)}
+.task-h{display:flex;align-items:center;gap:16px;padding:18px 20px;width:100%;text-align:left}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(243,182,63,.5);display:flex;align-items:center;justify-content:center;transition:background .4s var(--ease),border-color .4s}
+.chk svg{width:15px;height:15px;opacity:0;transform:scale(.4);transition:opacity .3s,transform .5s var(--ease);color:#062b17}
+.task.done .chk{background:var(--green);border-color:var(--green)}
+.task.done .chk svg{opacity:1;transform:none}
+.task-n{font-family:var(--mono);font-size:11px;color:var(--faint);width:22px}
+.task-t{flex:1;font-size:16.5px;font-weight:600;color:var(--hi);letter-spacing:-.01em}
+.task.done .task-t{color:var(--mut)}
+.task-c{color:var(--faint);transition:transform .4s var(--ease);font-size:18px}
+.task.open .task-c{transform:rotate(45deg);color:var(--gold)}
+.task-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.task.open .task-b{grid-template-rows:1fr}
+.task-b>div{overflow:hidden}
+.task-in{padding:0 20px 20px 88px;display:flex;flex-direction:column;gap:14px;color:var(--mut);font-size:15px}
+.task-in b{color:var(--txt)}
+.task-in .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mark{font-size:13px;color:var(--gold);border:1px solid rgba(243,182,63,.35);border-radius:20px;padding:8px 14px;transition:background .3s}
+.mark:hover{background:rgba(243,182,63,.08)}
+.task.done .mark{color:var(--mut);border-color:var(--line)}
+.copy{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--hi);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.copy small{font-family:var(--sans);font-size:11.5px;color:var(--gold)}
+.task-in .btn{min-height:48px;padding:12px 20px;font-size:14.5px}
+.safe{display:flex;gap:10px;font-size:13px;color:var(--mut)}
+.safe svg{flex:none;width:16px;height:16px;color:var(--green);margin-top:2px}
+@media(max-width:900px){.guide-grid{grid-template-columns:1fr}.guide-side{position:static}.task-in{padding:0 18px 18px 18px}}
+
+/* algo */
+.algo{padding:clamp(90px,11vw,150px) 0}
+.algo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.avatar{position:relative;aspect-ratio:1;border-radius:36px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2a1f08,#0b0906 70%);border:1px solid rgba(243,182,63,.3);box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 80px rgba(243,182,63,.12)}
+.avatar canvas{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar-name{position:absolute;left:0;right:0;bottom:24px;text-align:center}
+.avatar-name b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:.24em;color:var(--hi)}
+.avatar-name span{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--gold)}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2vw,27px);line-height:1.4;color:var(--hi);margin-top:24px;padding-left:22px;border-left:2px solid var(--gold)}
+.spec{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.spec div{padding:16px 0;border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:3px}
+.spec div:nth-child(odd){padding-right:20px}
+.spec dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.spec dd{font-size:16px;color:var(--hi);font-weight:500}
+.algo .disc{margin-top:22px}
+.algo .btn{margin-top:26px}
+.no-perf{margin-top:14px;font-size:13px;color:var(--faint)}
+@media(max-width:900px){.algo-grid{grid-template-columns:1fr}.avatar{max-width:420px;width:100%;margin:0 auto}}
+@media(max-width:480px){.spec{grid-template-columns:1fr}.spec div:nth-child(odd){padding-right:0}}
+
+/* faq */
+.faq{padding:clamp(80px,10vw,130px) 0;background:var(--bg2);border-top:1px solid var(--line2)}
+.faq-list{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:clamp(17px,1.6vw,20px);font-weight:600;color:var(--hi);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{color:var(--gold);transition:transform .4s var(--ease);font-weight:300;font-size:24px;line-height:1}
+.faq details[open] summary span{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 0 24px;max-width:68ch;font-size:15.5px}
+.faq details p b{color:var(--txt)}
+
+/* final */
+.final{position:relative;padding:clamp(100px,12vw,160px) 0;text-align:center;overflow:hidden}
+.final::before{content:'';position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,182,63,.14),transparent 62%);pointer-events:none}
+.final .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px}
+.final .disc{max-width:720px;text-align:left}
+.final-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+footer{border-top:1px solid var(--line2);padding:46px 0 34px}
+.f{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+.f nav{display:flex;gap:22px;flex-wrap:wrap}
+.f nav a:hover{color:var(--gold)}
+.f p{max-width:62ch}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001s!important;animation-duration:.001s!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* avatar: crystal + agents */
+.avatar{display:block;width:100%;cursor:pointer;padding:0;text-align:inherit}
+.crystal-ring{position:absolute;inset:6%;width:88%;height:88%;animation:spin 40s linear infinite}
+.crystal-ring circle{fill:rgba(243,182,63,.22);stroke:rgba(243,182,63,.5);stroke-width:1;transition:fill .3s,r .3s}
+.crystal-ring circle.on{fill:#f7c863;filter:drop-shadow(0 0 4px rgba(247,200,99,.9))}
+.crystal-ring line{stroke:rgba(243,182,63,0);transition:stroke .4s}
+.crystal-ring line.on{stroke:rgba(243,182,63,.16)}
+.crystal{position:absolute;left:50%;top:44%;width:34%;transform:translate(-50%,-50%);filter:drop-shadow(0 20px 40px rgba(243,182,63,.35));animation:bob 5s ease-in-out infinite}
+.crystal .glint{animation:glint 4s ease-in-out infinite}
+.avatar.agree .crystal{animation:bob 5s ease-in-out infinite,flash .9s var(--ease)}
+.crystal-state{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);transition:color .3s}
+.avatar.agree .crystal-state{color:var(--gold2)}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes bob{50%{transform:translate(-50%,-54%)}}
+@keyframes glint{0%,70%,100%{opacity:0}80%{opacity:.85}}
+@keyframes flash{0%{filter:drop-shadow(0 20px 40px rgba(243,182,63,.35)) brightness(1)}35%{filter:drop-shadow(0 0 70px rgba(255,226,150,.95)) brightness(1.5)}100%{filter:drop-shadow(0 20px 40px rgba(243,182,63,.35)) brightness(1)}}
+
+/* ---------- interaction layer: every press responds ---------- */
+.btn,.mark,.copy,.task-h,.reset,.top-steps a,.faq summary,.avatar,.stage{position:relative;-webkit-tap-highlight-color:transparent}
+.btn,.mark,.copy,.reset{overflow:hidden;isolation:isolate}
+.btn:active,.mark:active,.copy:active,.reset:active{transform:scale(.96)!important;transition-duration:.12s}
+.task-h:active .chk{transform:scale(.88)}
+.chk{transition:background .4s var(--ease),border-color .4s,transform .2s var(--ease)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:ripple .7s var(--ease) forwards;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);z-index:0}
+.btn-ghost .ripple,.btn-dark .ripple,.mark .ripple,.copy .ripple,.task-h .ripple,.faq summary .ripple{background:radial-gradient(circle,rgba(243,182,63,.45),rgba(243,182,63,0) 70%)}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.spark{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:120;background:#f7c863;box-shadow:0 0 10px rgba(247,200,99,.9)}
+.task.just-done{animation:pop .6s var(--ease)}
+@keyframes pop{30%{transform:scale(1.015);border-color:rgba(34,207,122,.7)}}
+.ring.pulse{animation:ringpulse .8s var(--ease)}
+@keyframes ringpulse{40%{transform:scale(1.08);filter:drop-shadow(0 0 18px rgba(243,182,63,.6))}}
+.flash-target{animation:target 1.4s var(--ease)}
+@keyframes target{0%{box-shadow:0 0 0 0 rgba(243,182,63,.0)}25%{box-shadow:0 0 0 6px rgba(243,182,63,.35),0 0 80px rgba(243,182,63,.25)}100%{box-shadow:0 0 0 0 rgba(243,182,63,0)}}
+.faq details>p{animation:none}
+.faq details[open]>p{animation:fadein .5s var(--ease)}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.stage{cursor:pointer}
+
+/* launch overlay for the FP Markets links */
+.launch{position:fixed;inset:0;z-index:150;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.launch .burst{position:absolute;left:var(--x);top:var(--y);width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#fff2c8 0%,#f3b63f 35%,rgba(243,182,63,.25) 60%,rgba(243,182,63,0) 72%)}
+.launch.go .burst{animation:burst 1.1s var(--ease) forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(0);opacity:1}55%{opacity:.85}100%{transform:translate(-50%,-50%) scale(90);opacity:0}}
+.launch .card{position:relative;display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:18px;background:rgba(14,12,9,.92);border:1px solid rgba(243,182,63,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);color:var(--hi);font-weight:600;opacity:0;transform:translateY(16px) scale(.96)}
+.launch.go .card{animation:card 1.8s var(--ease) forwards .12s}
+@keyframes card{0%{opacity:0;transform:translateY(16px) scale(.96)}18%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+.launch .card small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.launch .spin{width:26px;height:26px;border-radius:50%;border:2px solid rgba(243,182,63,.25);border-top-color:var(--gold);animation:spin .8s linear infinite;flex:none}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;z-index:140;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:14px;background:rgba(14,12,9,.94);border:1px solid rgba(243,182,63,.4);color:var(--hi);font-size:14px;display:flex;align-items:center;gap:10px;transition:opacity .35s var(--ease),transform .45s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(34,207,122,.8)}
+@media (prefers-reduced-motion:reduce){.crystal-ring,.crystal,.crystal .glint{animation:none!important}}
+
+/* help section */
+.help-sec{padding:clamp(80px,10vw,130px) 0;border-top:1px solid var(--line2);position:relative;overflow:hidden}
+.help-sec::before{content:'';position:absolute;right:-200px;top:50%;width:700px;height:700px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,182,63,.10),transparent 65%);pointer-events:none}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;position:relative}
+.help-points{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.help-points li{display:flex;gap:12px;color:var(--txt);font-size:15.5px}
+.help-points li::before{content:'';flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(243,182,63,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3b63f' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.help-cards{display:flex;flex-direction:column;gap:12px}
+.help-card{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:18px;padding:24px;border-radius:24px;background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);transition:border-color .4s,transform .5s var(--ease),box-shadow .5s}
+.help-card:hover{border-color:rgba(243,182,63,.45);transform:translateY(-3px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.help-card:active{transform:scale(.98)}
+.hc-ico{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(243,182,63,.12);border:1px solid rgba(243,182,63,.3);color:var(--gold)}
+.hc-ico svg{width:24px;height:24px}
+.hc-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hc-txt small{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hc-txt b{font-size:clamp(18px,1.8vw,22px);color:var(--hi);letter-spacing:-.01em;overflow-wrap:anywhere}
+.hc-txt em{font-style:normal;font-size:14px;color:var(--mut)}
+.hc-ar{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--gold);transition:transform .5s var(--ease),background .3s}
+.help-card:hover .hc-ar{transform:translateX(3px) rotate(-45deg);background:rgba(243,182,63,.1)}
+.help-copy{align-self:flex-start;font-family:var(--sans);font-size:13px}
+.faq a.inline{color:var(--gold2);border-bottom:1px solid rgba(243,182,63,.35)}
+.stuck{align-self:flex-start;font-size:13px;color:var(--mut);padding:6px 0;border-bottom:1px dashed transparent;transition:color .3s,border-color .3s}
+.stuck b{color:var(--gold2);font-weight:600}
+.stuck:hover{color:var(--hi);border-bottom-color:rgba(243,182,63,.45)}
+@media(max-width:900px){.help-grid{grid-template-columns:1fr}}
+
+/* floating help */
+.fab{position:fixed;right:20px;bottom:20px;z-index:130;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:40px;font-size:14px;font-weight:600;color:var(--hi);background:rgba(16,14,10,.88);border:1px solid rgba(243,182,63,.45);box-shadow:0 18px 50px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .5s var(--ease),opacity .4s,border-color .3s;overflow:hidden;isolation:isolate}
+.fab:hover{border-color:var(--gold);transform:translateY(-2px)}
+.fab:active{transform:scale(.95)}
+.fab-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,207,122,.6);animation:fabp 2s infinite}
+@keyframes fabp{70%{box-shadow:0 0 0 9px rgba(34,207,122,0)}100%{box-shadow:0 0 0 0 rgba(34,207,122,0)}}
+.fab.open{opacity:0;pointer-events:none;transform:translateY(10px)}
+.help-panel{position:fixed;right:20px;bottom:20px;z-index:131;width:min(340px,calc(100vw - 40px));padding:18px;border-radius:24px;background:#110f0b;border:1px solid rgba(243,182,63,.4);box-shadow:0 30px 90px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transform:translateY(16px) scale(.96);transform-origin:bottom right;transition:opacity .35s var(--ease),transform .5s var(--ease),visibility .35s}
+.help-panel.open{opacity:1;visibility:visible;transform:none}
+.hp-head{display:flex;justify-content:space-between;align-items:center;color:var(--hi);font-size:16px}
+.hp-x{width:32px;height:32px;border-radius:50%;font-size:20px;color:var(--mut);transition:background .3s,color .3s}
+.hp-x:hover{background:rgba(255,255,255,.06);color:var(--hi)}
+.hp-ctx{font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.hp-ctx b{color:var(--gold2)}
+.hp-opt{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.025);color:var(--hi);font-weight:600;font-size:14.5px;transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.hp-opt:hover{border-color:rgba(243,182,63,.45);background:rgba(243,182,63,.05)}
+.hp-opt:active{transform:scale(.97)}
+.hp-opt .hc-ico{width:40px;height:40px;border-radius:12px}
+.hp-opt .hc-ico svg{width:19px;height:19px}
+.hp-opt small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.toast{bottom:84px}
+
+/* see it trade */
+.exec{padding:clamp(90px,11vw,150px) 0;background:var(--bg2);border-top:1px solid var(--line2);position:relative;overflow:hidden}
+.exec::before{content:'';position:absolute;left:50%;top:55%;width:1100px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(243,182,63,.10),transparent);pointer-events:none}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);position:relative}
+.player{border-radius:30px;padding:clamp(20px,2.4vw,30px);background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);display:flex;flex-direction:column;gap:18px;transition:border-color .4s}
+.player.playing{border-color:rgba(243,182,63,.4)}
+.pl-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#1a1204;background:var(--gold);padding:5px 10px;border-radius:20px;font-weight:600}
+.player.large .pl-tag{background:transparent;color:var(--gold);border:1px solid rgba(243,182,63,.5)}
+.pl-head h3{font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--hi);margin-top:14px;line-height:1.1}
+.pl-meta{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mut);margin-top:8px}
+.pl-event{font-size:14.5px;color:var(--txt);margin-top:6px}
+.player.small .pl-event{color:#7fe3ad}.player.large .pl-event{color:#ff8e9a}
+.pl-phone{position:relative;align-self:center;width:min(300px,100%);border-radius:40px;padding:8px;background:linear-gradient(145deg,#2a2721,#0f0e0b 40%,#1d1b17);box-shadow:0 0 0 1px rgba(255,240,200,.08),0 40px 90px -20px rgba(0,0,0,.85);cursor:pointer}
+.pl-phone video{display:block;width:100%;aspect-ratio:384/848;border-radius:33px;background:#000;object-fit:cover}
+.pl-big{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a1204;background:linear-gradient(180deg,#ffd57f,var(--gold) 60%,#e2a12b);box-shadow:0 0 0 10px rgba(243,182,63,.15),0 20px 50px rgba(0,0,0,.6);transition:transform .5s var(--ease),opacity .35s;overflow:hidden;isolation:isolate}
+.pl-big svg{width:30px;height:30px;margin-left:4px}
+.pl-big:hover{transform:scale(1.06)}.pl-big:active{transform:scale(.92)}
+.player.playing .pl-big{opacity:0;transform:scale(.7);pointer-events:none}
+.pl-now{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) translateY(6px);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--hi);background:rgba(10,9,7,.82);border:1px solid rgba(243,182,63,.45);padding:7px 12px;border-radius:20px;white-space:nowrap;opacity:0;transition:opacity .4s,transform .5s var(--ease);pointer-events:none}
+.pl-now.on{opacity:1;transform:translateX(-50%)}
+.pl-bar{display:flex;align-items:center;gap:12px}
+.pl-track{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);position:relative;cursor:pointer;touch-action:none}
+.pl-track b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,#e2a12b,var(--gold2))}
+.pl-track b::after{content:'';position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff3cf;box-shadow:0 0 12px rgba(247,200,99,.8)}
+.pl-track i{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;background:rgba(243,182,63,.55);border-radius:2px;z-index:1}
+.pl-time{font-family:var(--mono);font-size:11.5px;color:var(--mut);min-width:3.4ch;text-align:right;font-variant-numeric:tabular-nums}
+.pl-speed{font-family:var(--mono);font-size:11.5px;color:var(--gold);border:1px solid rgba(243,182,63,.4);border-radius:20px;padding:5px 10px;min-width:44px;overflow:hidden;isolation:isolate;position:relative;transition:background .3s}
+.pl-speed:hover{background:rgba(243,182,63,.08)}.pl-speed:active{transform:scale(.92)}
+.pl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{position:relative;overflow:hidden;isolation:isolate;font-size:12.5px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:7px 12px;transition:color .3s,border-color .3s,background .3s,transform .2s var(--ease)}
+.ch:hover{color:var(--hi);border-color:rgba(243,182,63,.45)}
+.ch:active{transform:scale(.94)}
+.ch.on{color:#1a1204;background:var(--gold);border-color:var(--gold);font-weight:600}
+.exec-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:30px}
+.exec-note{font-size:14px;color:var(--mut)}
+.exec-disc{margin-top:18px}
+@media(max-width:900px){.players{grid-template-columns:1fr}.pl-phone{width:min(280px,100%)}}
+
+/* live call request */
+.call-card{text-align:left;width:100%;border-color:rgba(243,182,63,.4);background:linear-gradient(165deg,#221a09,#110e08)}
+.call-card .hc-ico{background:var(--gold);color:#1a1204;border-color:var(--gold);box-shadow:0 0 30px rgba(243,182,63,.35)}
+.call-card .hc-ico svg{animation:ring 2.6s ease-in-out infinite}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}64%{transform:rotate(-14deg)}68%{transform:rotate(12deg)}72%{transform:rotate(-10deg)}76%{transform:rotate(8deg)}80%{transform:rotate(0)}}
+.hp-opt.hp-call{width:100%;text-align:left;border-color:rgba(243,182,63,.45);background:rgba(243,182,63,.08)}
+.hp-call .hc-ico{background:var(--gold);color:#1a1204;border-color:var(--gold)}
+.call-modal{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:16px;visibility:hidden;pointer-events:none}
+.call-modal.open{visibility:visible;pointer-events:auto}
+.cm-backdrop{position:absolute;inset:0;background:rgba(4,4,3,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .45s var(--ease)}
+.call-modal.open .cm-backdrop{opacity:1}
+.cm-sheet{position:relative;width:min(620px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:30px;padding:clamp(22px,3vw,34px);background:linear-gradient(170deg,#18150f,#0c0b08);border:1px solid rgba(243,182,63,.35);box-shadow:0 50px 140px rgba(0,0,0,.8);opacity:0;transform:translateY(30px) scale(.96);transition:opacity .45s var(--ease),transform .6s var(--ease);overscroll-behavior:contain}
+.call-modal.open .cm-sheet{opacity:1;transform:none}
+.cm-sheet::before{content:'';position:absolute;top:0;left:30px;right:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cm-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;font-size:22px;color:var(--mut);transition:background .3s,color .3s,transform .2s}
+.cm-x:hover{background:rgba(255,255,255,.06);color:var(--hi)}.cm-x:active{transform:scale(.9)}
+.cm-head{display:flex;align-items:center;gap:16px}
+.cm-ico{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--gold);color:#1a1204;box-shadow:0 0 40px rgba(243,182,63,.4);flex:none}
+.cm-ico svg{width:26px;height:26px;animation:ring 2.6s ease-in-out infinite}
+.cm-head h3{font-size:clamp(26px,3vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--hi);line-height:1.1;margin-top:4px}
+.cm-lead{color:var(--mut);font-size:15px;margin:16px 0 22px}
+.cm-lead b{color:var(--hi)}
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f.full,.chk-row.full{grid-column:1/-1}
+.f>span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.f>span em{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--faint)}
+.f input,.f select,.f textarea,.ph{width:100%;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;color:var(--hi);font:inherit;font-size:15.5px;padding:13px 14px;transition:border-color .3s,background .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3b63f' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:38px}
+.f select option{background:#14120d;color:var(--hi)}
+.f textarea{resize:vertical;min-height:84px}
+.f input:focus,.f select:focus,.f textarea:focus,.ph:focus-within{outline:none;border-color:rgba(243,182,63,.6);background:rgba(243,182,63,.05);box-shadow:0 0 0 3px rgba(243,182,63,.1)}
+.ph{display:flex;align-items:center;gap:10px;padding:0 0 0 14px}
+.ph b{font-family:var(--mono);font-size:14px;color:var(--gold2);font-weight:500;white-space:nowrap}
+.ph input{border:0;background:none;padding:13px 14px 13px 0;box-shadow:none!important}
+.f input::placeholder,.f textarea::placeholder{color:var(--faint)}
+.f.bad input,.f.bad select,.f.bad .ph{border-color:rgba(255,90,106,.7);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chk-row{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--mut);cursor:pointer;line-height:1.5}
+.chk-row input{position:absolute;opacity:0;width:1px;height:1px}
+.chk-row i{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid rgba(243,182,63,.5);transition:background .3s,border-color .3s,transform .2s;background:center/13px no-repeat}
+.chk-row input:checked+i{background-color:var(--gold);border-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1204' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
+.chk-row input:focus-visible+i{box-shadow:0 0 0 3px rgba(243,182,63,.25)}
+.chk-row:active i{transform:scale(.88)}
+.chk-row.bad i{border-color:var(--red);animation:shake .4s}
+.honey{position:absolute;left:-9999px;opacity:0;width:1px;height:1px}
+.cm-err{min-height:20px;margin-top:12px;font-size:13.5px;color:#ff8e9a}
+.cm-submit{width:100%;margin-top:4px}
+.cm-submit[disabled]{opacity:.75;pointer-events:none}
+.cm-submit.sending .ar{animation:spin .8s linear infinite}
+.cm-fine{margin-top:14px;font-size:12.5px;color:var(--faint);text-align:center}
+.cm-fine a{color:var(--gold2)}
+.cm-done{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 0 6px}
+.call-modal.done .cm-form{display:none}
+.call-modal.done .cm-done{display:flex}
+.cm-done h3{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--hi)}
+.cm-done p{color:var(--mut);font-size:16px;max-width:40ch}
+.cm-done p b{color:var(--hi)}
+.cm-ref{font-family:var(--mono);font-size:11.5px!important;letter-spacing:.12em;color:var(--faint)!important}
+.cm-done .btn{margin-top:10px}
+.cm-check svg{width:84px;height:84px}
+.cm-check circle{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151}
+.cm-check path{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.call-modal.done .cm-check circle{animation:draw .7s var(--ease) forwards}
+.call-modal.done .cm-check path{animation:draw .5s var(--ease) .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:560px){.cm-grid{grid-template-columns:1fr}.call-modal{align-items:flex-end;padding:0}.cm-sheet{border-radius:28px 28px 0 0;max-height:94svh}.call-modal .cm-sheet{transform:translateY(60px)}.call-modal.open .cm-sheet{transform:none}}
+body.modal-open{overflow:hidden}
+
+/* country search */
+.cb{position:relative}
+.cb-box{display:flex;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 14px;transition:border-color .3s,background .3s,box-shadow .3s}
+.cb-box:focus-within{border-color:rgba(243,182,63,.6);background:rgba(243,182,63,.05);box-shadow:0 0 0 3px rgba(243,182,63,.1)}
+.cb-flag{font-size:18px;line-height:1;min-width:1.2em;text-align:center}
+.cb-box input{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;padding:13px 0!important;color:var(--hi);font:inherit;font-size:15.5px;outline:none}
+.cb-clear{width:30px;height:30px;border-radius:50%;color:var(--faint);font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s,background .3s,color .3s}
+.cb.has-value .cb-clear{opacity:1;pointer-events:auto}
+.cb-clear:hover{background:rgba(255,255,255,.06);color:var(--hi)}
+.cb-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;max-height:264px;overflow:auto;border-radius:16px;background:#15120d;border:1px solid rgba(243,182,63,.35);box-shadow:0 24px 60px rgba(0,0,0,.7);padding:6px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .3s var(--ease);overscroll-behavior:contain}
+.cb.open .cb-list{opacity:1;transform:none;pointer-events:auto}
+.cb-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;cursor:pointer;font-size:14.5px;color:var(--txt);transition:background .15s}
+.cb-list li .fl{font-size:17px}
+.cb-list li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-list li .nm mark{background:none;color:var(--gold2);font-weight:700}
+.cb-list li .dc{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.cb-list li.act,.cb-list li:hover{background:rgba(243,182,63,.12)}
+.cb-list li.act .dc{color:var(--gold2)}
+.cb-list li[aria-selected="true"] .nm::after{content:'  ✓';color:var(--green)}
+.cb-list .none{color:var(--faint);cursor:default;justify-content:center}
+.cb-list .none:hover{background:none}
+.f.bad .cb-box{border-color:rgba(255,90,106,.7);animation:shake .4s}
+/* reach me on */
+.reach{display:flex;flex-wrap:wrap;gap:8px}
+.rc{position:relative;cursor:pointer}
+.rc input{position:absolute;opacity:0;width:1px;height:1px}
+.rc span{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:30px;border:1px solid var(--line);font-size:14.5px;color:var(--mut);transition:background .3s,border-color .3s,color .3s,transform .2s var(--ease)}
+.rc svg{width:18px;height:18px}
+.rc:active span{transform:scale(.94)}
+.rc input:focus-visible+span{box-shadow:0 0 0 3px rgba(243,182,63,.25)}
+.rc input:checked+span{color:#1a1204;background:var(--gold);border-color:var(--gold);font-weight:600}
+.rc.wa input:checked+span{color:#05230f;background:#25d366;border-color:#25d366}
+.rc.tg input:checked+span{color:#fff;background:#229ed9;border-color:#229ed9}
+.tg-user{display:none;align-items:center;gap:4px;margin-top:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:0 14px;transition:border-color .3s}
+.tg-user.on{display:flex;animation:fadein .4s var(--ease)}
+.tg-user:focus-within{border-color:rgba(34,158,217,.7)}
+.tg-user .at{color:#229ed9;font-weight:700}
+.tg-user input{flex:1;border:0;background:none;color:var(--hi);font:inherit;font-size:15.5px;padding:13px 0;outline:none}
+
+/* comfortable tap targets on phones */
+@media (pointer:coarse){
+  .reset{padding:12px 0;display:inline-block}
+  .pl-speed{min-height:40px;min-width:52px}
+  .hp-x,.cb-clear{width:40px;height:40px}
+  .faq a.inline{padding:6px 0;display:inline-block}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Winners home"><img src="assets/winners-mark-128.png" alt="" width="26" height="26" />Winners</a>
+  <nav class="top-steps" aria-label="On this page">
+    <a href="#steps">1 · Open account</a><i></i><a href="#steps">2 · Copy the algo</a><i></i><a href="#guide">Setup guide</a><i></i><a href="#execution">See it trade</a><i></i><a href="#help">Help</a>
+  </nav>
+  <a class="btn btn-gold" href="#steps">Get started</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="k rv"><span class="n">Going live</span> Goldminer · Winners Algo</p>
+      <h1 class="h1 rv" style="margin-top:22px">Go live in two steps.<span class="serif">Open your account. Copy the algo.</span></h1>
+      <p class="lead rv">Open an FP Markets account through Winners, then copy <b style="color:var(--hi)">Goldminer (Winners Algo)</b>, our fully automated gold strategy on MetaTrader 5.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-gold" href="#steps">Start with step 1 <span class="ar">↓</span></a>
+        <a class="btn btn-ghost" href="#execution">Watch it trade <span class="ar">▶</span></a>
+      </div>
+      <div class="facts-row rv">
+        <span class="pill">Gold · XAU/USD only</span><span class="pill">MT5 copy trading</span><span class="pill">From $100</span><span class="pill">15% performance fee</span>
+      </div>
+    </div>
+    <div class="stage rv" id="stage" aria-label="Illustration: 40 AI agents reaching consensus around Sage before a trade">
+      <span class="ill">Illustration</span>
+      <div class="agents" id="agents"><svg id="agent-lines" aria-hidden="true"></svg></div>
+      <canvas id="hero-orb" aria-hidden="true"></canvas>
+      <div class="stage-cap" id="stage-cap"><b id="agree">0</b> / 40 agents agree</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE TWO LINKS -->
+<section class="steps" id="steps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="k"><span class="n">01</span> The two links</p>
+      <h2 class="h2" style="margin-top:20px">Step 1 first, <span class="serif">then step 2.</span></h2>
+      <p class="lead">Opening your account through our link is what connects it to Winners. Then you copy the strategy with the MT5 account you just opened and funded.</p>
+    </div>
+
+    <div class="pair">
+      <article class="link-card first rv" id="card-1">
+        <div class="lc-top"><span class="lc-num">01</span><span class="done-tag">Opened</span></div>
+        <h3>Open an FP Markets account</h3>
+        <p>Register with FP Markets through the Winners partner link. Then verify your account and open a live MT5 account with a deposit of at least <b>$100</b>.</p>
+        <a class="btn btn-gold fp-link" data-step="1" href="https://portal.fpmarkets.com/register?fpm-affiliate-utm-source=IB&fpm-affiliate-agt=69524" target="_blank" rel="sponsored noopener">Open an FP Markets account <span class="ar">↗</span></a>
+        <p class="disc">FP Markets is a third-party broker. We are not representatives or agents of FP Markets. We may receive a commission if you open an account through this link. Trading CFDs and forex carries a high risk of losing money and isn't suitable for everyone. Nothing on this page is financial advice.</p>
+        <div class="lc-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>This link connects your account to Winners. If you open an FP Markets account another way, you can still copy the strategy, but it won't be linked to us.</span></div>
+      </article>
+
+      <div class="connector" aria-hidden="true"><span>→</span></div>
+
+      <article class="link-card rv" id="card-2">
+        <div class="lc-top"><span class="lc-num">02</span><span class="later">After step 1</span><span class="done-tag">Opened</span></div>
+        <h3>Copy Goldminer (Winners Algo)</h3>
+        <p>On FP Markets Social Trading, choose the server <b>FP MT5 Live</b>, enter your MT5 account number and password, and click <b>Register</b>. Then set your copy settings.</p>
+        <div class="lc-meta"><span class="pill">XAU/USD only</span><span class="pill">Min. $100</span><span class="pill">15% of profits, weekly</span></div>
+        <a class="btn btn-dark fp-link" data-step="4" href="https://social.fpglobaltrading.com/portal/registration/subscription/95277/GoldminerWinnersAlgo15" target="_blank" rel="sponsored noopener">Copy Winners Algo <span class="ar">↗</span></a>
+        <p class="disc">Copy trading carries a high risk of loss. Past results don't guarantee future returns. The strategy charges a 15% performance fee on profits.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICIAL BANNER -->
+<section class="band" aria-label="FP Markets">
+  <div class="wrap band-inner rv">
+    <span class="band-k">FP Markets · official partner banner</span>
+    <a class="fp-link" data-step="1" href="https://portal.fpmarkets.com/register?fpm-affiliate-utm-source=IB&fpm-affiliate-agt=69524" target="_blank" rel="sponsored noopener" aria-label="Open an FP Markets account">
+      <picture>
+        <source media="(min-width: 1000px)" srcset="assets/fpmarkets/fpmarkets-gold-970x250.jpg" width="970" height="250" />
+        <source media="(min-width: 760px)" srcset="assets/fpmarkets/fpmarkets-gold-728x90.jpg" width="728" height="90" />
+        <img src="assets/fpmarkets/fpmarkets-gold-300x250.jpg" width="300" height="250" alt="FP Markets: When Gold moves, make your move. Start trading." loading="lazy" />
+      </picture>
+    </a>
+    <p class="disc">FP Markets is a third-party broker. We are not representatives or agents of FP Markets. We may receive a commission if you open an account through this link. Trading CFDs and forex carries a high risk of losing money and isn't suitable for everyone. Nothing on this page is financial advice.</p>
+  </div>
+</section>
+
+<!-- GUIDED SETUP -->
+<section class="guide" id="guide">
+  <div class="wrap guide-grid">
+    <aside class="guide-side rv">
+      <p class="k"><span class="n">02</span> Setup guide</p>
+      <h2 class="h2" style="margin-top:20px">Six steps, <span class="serif">at your pace.</span></h2>
+      <p class="lead" style="margin-top:18px">Tick each step as you go. Your progress is saved on this device, so you can come back after verifying or funding your account.</p>
+      <div class="prog">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ring-fg" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><span id="ring-n">0/6</span></div>
+        <p><b id="prog-title">Let's start with step 1</b><span id="prog-sub">Open your FP Markets account through Winners.</span></p>
+      </div>
+      <button class="reset" id="reset" type="button">Start over</button>
+      <p class="help"><b>Already have an FP Markets account opened another way?</b> You can still copy the strategy with step 4.</p>
+    </aside>
+
+    <ol class="tasks" id="tasks">
+      <li class="task" data-i="1">
+        <button class="task-h" type="button" aria-expanded="false"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="task-n">01</span><span class="task-t">Open an FP Markets account</span><span class="task-c">+</span></button>
+        <div class="task-b"><div><div class="task-in">
+          <p>Register with the Winners partner link (IB link). This is what connects your account to us.</p>
+          <div class="row"><a class="btn btn-gold fp-link" data-step="1" href="https://portal.fpmarkets.com/register?fpm-affiliate-utm-source=IB&fpm-affiliate-agt=69524" target="_blank" rel="sponsored noopener">Open an FP Markets account <span class="ar">↗</span></a><button class="mark" type="button">Mark as done</button></div>
+          <p class="disc">FP Markets is a third-party broker. We are not representatives or agents of FP Markets. We may receive a commission if you open an account through this link. Trading CFDs and forex carries a high risk of losing money and isn't suitable for everyone. Nothing on this page is financial advice.</p>
+                  <button class="stuck" type="button" data-step-name="Open an FP Markets account" data-step-n="1">Stuck on this step? <b>Get help</b></button>
+        </div></div></div>
+      </li>
+      <li class="task" data-i="2">
+        <button class="task-h" type="button" aria-expanded="false"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="task-n">02</span><span class="task-t">Verify your account</span><span class="task-c">+</span></button>
+        <div class="task-b"><div><div class="task-in">
+          <p>In FP Markets' client portal, upload your <b>ID</b> and <b>proof of address</b>.</p>
+          <div class="row"><button class="mark" type="button">Mark as done</button></div>
+                  <button class="stuck" type="button" data-step-name="Verify your account" data-step-n="2">Stuck on this step? <b>Get help</b></button>
+        </div></div></div>
+      </li>
+      <li class="task" data-i="3">
+        <button class="task-h" type="button" aria-expanded="false"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="task-n">03</span><span class="task-t">Open a live MT5 account and deposit at least $100</span><span class="task-c">+</span></button>
+        <div class="task-b"><div><div class="task-in">
+          <p>Open a <b>live MT5</b> account in the client portal and fund it with <b>at least $100</b>, the minimum balance to copy the strategy. Keep your MT5 account number and password handy for the next step.</p>
+          <div class="row"><button class="mark" type="button">Mark as done</button></div>
+                  <button class="stuck" type="button" data-step-name="Open a live MT5 account and deposit at least $100" data-step-n="3">Stuck on this step? <b>Get help</b></button>
+        </div></div></div>
+      </li>
+      <li class="task" data-i="4">
+        <button class="task-h" type="button" aria-expanded="false"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="task-n">04</span><span class="task-t">Open the Winners Algo link and register</span><span class="task-c">+</span></button>
+        <div class="task-b"><div><div class="task-in">
+          <p>On the FP Markets Social Trading page, choose the server below, enter your <b>MT5 account number and password</b>, and click <b>Register</b>.</p>
+          <div class="row"><button class="copy" type="button" data-copy="FP MT5 Live">FP MT5 Live <small>Copy</small></button></div>
+          <div class="row"><a class="btn btn-dark fp-link" data-step="4" href="https://social.fpglobaltrading.com/portal/registration/subscription/95277/GoldminerWinnersAlgo15" target="_blank" rel="sponsored noopener">Copy Winners Algo <span class="ar">↗</span></a><button class="mark" type="button">Mark as done</button></div>
+          <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg><span>You enter your MT5 details only on FP Markets' own page. Winners never asks for your password.</span></p>
+          <p class="disc">Copy trading carries a high risk of loss. Past results don't guarantee future returns. The strategy charges a 15% performance fee on profits.</p>
+                  <button class="stuck" type="button" data-step-name="Open the Winners Algo link and register" data-step-n="4">Stuck on this step? <b>Get help</b></button>
+        </div></div></div>
+      </li>
+      <li class="task" data-i="5">
+        <button class="task-h" type="button" aria-expanded="false"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="task-n">05</span><span class="task-t">Set your copy settings</span><span class="task-c">+</span></button>
+        <div class="task-b"><div><div class="task-in">
+          <p>Choose your copy settings in the Social Trading portal. After that, Goldminer's trades are copied to your account automatically.</p>
+          <div class="row"><button class="mark" type="button">Mark as done</button></div>
+                  <button class="stuck" type="button" data-step-name="Set your copy settings" data-step-n="5">Stuck on this step? <b>Get help</b></button>
+        </div></div></div>
+      </li>
+      <li class="task" data-i="6">
+        <button class="task-h" type="button" aria-expanded="false"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="task-n">06</span><span class="task-t">Know you can stop any time</span><span class="task-c">+</span></button>
+        <div class="task-b"><div><div class="task-in">
+          <p>You stay in control. You can stop copying at any time from the Social Trading portal.</p>
+          <div class="row"><button class="mark" type="button">Mark as done</button></div>
+                  <button class="stuck" type="button" data-step-name="Know you can stop any time" data-step-n="6">Stuck on this step? <b>Get help</b></button>
+        </div></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- THE ALGO -->
+<section class="algo" id="algo">
+  <div class="wrap algo-grid">
+    <button class="avatar rv" id="avatar" type="button" aria-label="Goldminer (Winners Algo). Tap to run a consensus round.">
+      <svg class="crystal-ring" viewBox="0 0 400 400" aria-hidden="true"><g id="ring-agents"></g></svg>
+      <svg class="crystal" viewBox="0 0 200 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#f7c863"/><stop offset="1" stop-color="#b9821c"/></linearGradient>
+          <linearGradient id="cg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#9a6a12"/></linearGradient>
+          <linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b63f"/><stop offset="1" stop-color="#6e4a0c"/></linearGradient>
+          <radialGradient id="cglow"><stop offset="0" stop-color="#ffe7ad" stop-opacity=".9"/><stop offset="1" stop-color="#f3b63f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="122" rx="95" ry="105" fill="url(#cglow)" opacity=".55"/>
+        <polygon points="100,8 156,70 100,232 44,70" fill="url(#cg3)"/>
+        <polygon points="100,8 156,70 100,92" fill="url(#cg1)"/>
+        <polygon points="100,8 44,70 100,92" fill="url(#cg2)"/>
+        <polygon points="44,70 100,92 100,232" fill="#c58e24"/>
+        <polygon points="156,70 100,92 100,232" fill="#8f6213"/>
+        <polygon points="100,92 128,80 100,232" fill="#e7ab3b" opacity=".55"/>
+        <polyline points="100,8 100,92 100,232" stroke="#fff6dc" stroke-opacity=".35" stroke-width="1" fill="none"/>
+        <polyline points="44,70 100,92 156,70" stroke="#fff6dc" stroke-opacity=".5" stroke-width="1" fill="none"/>
+        <path class="glint" d="M78 40 L92 26 L96 58 Z" fill="#fff" opacity=".7"/>
+      </svg>
+      <span class="crystal-state" id="crystal-state">Consensus</span>
+      <div class="avatar-name"><b>GOLDMINER</b><span>WINNERS ALGO</span></div>
+    </button>
+    <div class="rv">
+      <p class="k"><span class="n">03</span> The strategy</p>
+      <h2 class="h2" style="margin-top:20px">Goldminer <span class="serif">(Winners Algo)</span></h2>
+      <p class="quote">Fully automated Gold (XAU/USD) algorithm on MT5. A swarm of 40+ AI agents must reach consensus before any trade is placed, so it only acts on high-agreement setups during set trading windows, based on backtesting and research.</p>
+      <dl class="spec">
+        <div><dt>Broker</dt><dd>FP Markets (Social Trading)</dd></div>
+        <div><dt>Platform</dt><dd>MetaTrader 5 copy trading</dd></div>
+        <div><dt>Instrument</dt><dd>Gold (XAU/USD) only</dd></div>
+        <div><dt>Performance fee</dt><dd>15% of profits, paid weekly</dd></div>
+        <div><dt>Minimum balance</dt><dd>$100</dd></div>
+        <div><dt>Server</dt><dd>FP MT5 Live</dd></div>
+      </dl>
+      <p class="no-perf">Live on FP Markets Social Trading since 10 December 2026.</p>
+      <p class="disc">Copy trading carries a high risk of loss. Past results don't guarantee future returns. The strategy charges a 15% performance fee on profits.</p>
+      <a class="btn btn-dark fp-link" data-step="4" href="https://social.fpglobaltrading.com/portal/registration/subscription/95277/GoldminerWinnersAlgo15" target="_blank" rel="sponsored noopener">Copy Winners Algo <span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SEE IT TRADE -->
+<section class="exec" id="execution">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="k"><span class="n">04</span> See it trade</p>
+      <h2 class="h2" style="margin-top:20px">Watch Goldminer execute. <span class="serif">Small account, large account.</span></h2>
+      <p class="lead">Two recent trades, screen-recorded on real economic releases: the countdown, the figure landing, Goldminer's call, and the trade on MT5 until it closes. Same logic on both accounts. Only the position size changes.</p>
+    </div>
+    <div class="players">
+      <article class="player small rv" id="pl-small" data-chapters='[0, 38.5, 49, 51.5, 115.5]'>
+        <header class="pl-head">
+          <span class="pl-tag">Small account</span>
+          <h3>Nonfarm Payrolls</h3>
+          <p class="pl-meta">Balance about $230 · 0.01 lot</p>
+          <p class="pl-event">▲ Buy gold · take-profit and stop set on entry</p>
+        </header>
+        <div class="pl-phone">
+          <video muted playsinline loop preload="metadata" poster="assets/goldminer/goldminer-small-account.jpg"><source src="assets/goldminer/goldminer-small-account.mp4" type="video/mp4" /></video>
+          <button class="pl-big" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <span class="pl-now"></span>
+        </div>
+        <div class="pl-bar"><span class="pl-track"><i style="left:32.12%"></i><i style="left:40.88%"></i><i style="left:42.96%"></i><i style="left:96.35%"></i><b></b></span><span class="pl-time">0:00</span><button class="pl-speed" type="button" aria-label="Playback speed">1×</button></div>
+        <div class="pl-chips"><button class="ch" type="button" data-t="0">Countdown</button><button class="ch" type="button" data-t="38.5">Release</button><button class="ch" type="button" data-t="49">The call</button><button class="ch" type="button" data-t="51.5">On MT5</button><button class="ch" type="button" data-t="115.5">Closed</button></div>
+      </article>
+      <article class="player large rv" id="pl-large" data-chapters='[0, 5.5, 21.5, 24, 75.5]'>
+        <header class="pl-head">
+          <span class="pl-tag">Large account</span>
+          <h3>JOLTS Job Openings</h3>
+          <p class="pl-meta">Balance about $122,000 · 10 lots</p>
+          <p class="pl-event">▼ Sell gold</p>
+        </header>
+        <div class="pl-phone">
+          <video muted playsinline loop preload="metadata" poster="assets/goldminer/goldminer-large-account.jpg"><source src="assets/goldminer/goldminer-large-account.mp4" type="video/mp4" /></video>
+          <button class="pl-big" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <span class="pl-now"></span>
+        </div>
+        <div class="pl-bar"><span class="pl-track"><i style="left:6.98%"></i><i style="left:27.28%"></i><i style="left:30.46%"></i><i style="left:95.81%"></i><b></b></span><span class="pl-time">0:00</span><button class="pl-speed" type="button" aria-label="Playback speed">1×</button></div>
+        <div class="pl-chips"><button class="ch" type="button" data-t="0">Countdown</button><button class="ch" type="button" data-t="5.5">Release</button><button class="ch" type="button" data-t="21.5">The call</button><button class="ch" type="button" data-t="24">On MT5</button><button class="ch" type="button" data-t="75.5">Closed</button></div>
+      </article>
+    </div>
+    <div class="exec-foot rv">
+      <button class="btn btn-ghost" id="play-both" type="button">Play both from the call <span class="ar">▶</span></button>
+      <p class="exec-note">Your position size depends on your account balance and your copy settings.</p>
+    </div>
+    <p class="disc rv exec-disc">Example trades, shown as recorded. They aren't a track record and don't show every trade, including losing ones. Copy trading carries a high risk of loss. Past results don't guarantee future returns. The strategy charges a 15% performance fee on profits.</p>
+  </div>
+</section>
+
+<!-- HELP -->
+<section class="help-sec" id="help">
+  <div class="wrap">
+    <div class="help-grid">
+      <div class="rv">
+        <p class="k"><span class="n">05</span> Need a hand?</p>
+        <h2 class="h2" style="margin-top:20px">Stuck? <span class="serif">A real person will help you.</span></h2>
+        <p class="lead" style="margin-top:20px">If you can't sign up, or something isn't working at any step, reach out. A company representative will help you and guide you through the whole process if you need it, by email, through Winners Support, or on a live call.</p>
+        <ul class="help-points">
+          <li>Opening or verifying your FP Markets account</li>
+          <li>Opening your live MT5 account and depositing</li>
+          <li>Registering for Winners Algo and your copy settings</li>
+        </ul>
+      </div>
+      <div class="help-cards rv">
+        <button class="help-card call-card open-call" type="button">
+          <span class="hc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span class="hc-txt"><small>Live call</small><b>Request a call</b><em>Phone, WhatsApp or Telegram. We'll reach you anywhere in the world within 2–4 hours.</em></span>
+          <span class="hc-ar">→</span>
+        </button>
+        <a class="help-card" href="mailto:info@infdigital.io?subject=Help%20going%20live%20with%20Winners" data-help="email">
+          <span class="hc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
+          <span class="hc-txt"><small>Email us</small><b>info@infdigital.io</b><em>Tell us which step you're on and what you see.</em></span>
+          <span class="hc-ar">↗</span>
+        </a>
+        <button class="copy help-copy" type="button" data-copy="info@infdigital.io">Copy email address <small>Copy</small></button>
+        <a class="help-card" href="support.html" data-help="support">
+          <span class="hc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 12v4a2 2 0 0 0 2 2h1v-6H4"/></svg></span>
+          <span class="hc-txt"><small>Winners Support</small><b>Message the team</b><em>Use the contact form on our Support page.</em></span>
+          <span class="hc-ar">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-left:auto;margin-right:auto;text-align:center">
+      <p class="k"><span class="n">06</span> Questions</p>
+      <h2 class="h2" style="margin-top:20px">Before you start</h2>
+    </div>
+    <div class="faq-list rv">
+      <details><summary>I'm stuck or can't sign up. Who can help? <span>+</span></summary><p>Reach out at any step and a company representative will help you and guide you through the process. <a class="inline open-call" href="#call">Request a call</a> and we'll call you anywhere in the world within 2–4 hours, or email <a class="inline" href="mailto:info@infdigital.io?subject=Help%20going%20live%20with%20Winners">info@infdigital.io</a> or message <a class="inline" href="support.html">Winners Support</a>.</p></details>
+      <details><summary>Why do I need to open my account through the Winners link? <span>+</span></summary><p>The step 1 link is what connects your FP Markets account to Winners. It's our partner (IB) link, and we may receive a commission if you open an account through it.</p></details>
+      <details><summary>I already have an FP Markets account. Can I still copy Goldminer? <span>+</span></summary><p>Yes. You can still copy the strategy with step 4, using your live MT5 account. It just won't be linked to Winners.</p></details>
+      <details><summary>What do I need before I can copy? <span>+</span></summary><p>A verified FP Markets account, a <b>live MT5 account</b>, and a balance of <b>at least $100</b>.</p></details>
+      <details><summary>Which server do I choose? <span>+</span></summary><p>On the Social Trading registration page, choose <b>FP MT5 Live</b>, then enter your MT5 account number and password and click Register.</p></details>
+      <details><summary>What does it cost? <span>+</span></summary><p>The strategy charges a <b>15% performance fee on profits, paid weekly</b>. FP Markets' own account terms also apply.</p></details>
+      <details><summary>What does Goldminer trade? <span>+</span></summary><p>Gold (XAU/USD) only, fully automated on MetaTrader 5. A swarm of 40+ AI agents must reach consensus before any trade is placed.</p></details>
+      <details><summary>Can I stop copying? <span>+</span></summary><p>Yes, at any time, from the FP Markets Social Trading portal.</p></details>
+      <details><summary>Is this financial advice? <span>+</span></summary><p>No. Nothing on this page is financial advice. Copy trading carries a high risk of loss, and past results don't guarantee future returns.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <p class="k rv">Ready</p>
+    <h2 class="h2 rv">Start with <span class="serif">step 1.</span></h2>
+    <div class="final-cta rv">
+      <a class="btn btn-gold fp-link" data-step="1" href="https://portal.fpmarkets.com/register?fpm-affiliate-utm-source=IB&fpm-affiliate-agt=69524" target="_blank" rel="sponsored noopener">Open an FP Markets account <span class="ar">↗</span></a>
+      <a class="btn btn-ghost" href="#guide">Open the setup guide</a>
+    </div>
+    <p class="disc rv">FP Markets is a third-party broker. We are not representatives or agents of FP Markets. We may receive a commission if you open an account through this link. Trading CFDs and forex carries a high risk of losing money and isn't suitable for everyone. Nothing on this page is financial advice.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f">
+    <p>Winners is an educational platform. We don't hold client funds or execute trades. FP Markets is a third-party broker, and copy trading runs on FP Markets Social Trading.</p>
+    <nav><a href="mailto:info@infdigital.io?subject=Help%20going%20live%20with%20Winners">info@infdigital.io</a><a href="/">Winners home</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="help-panel"><span class="fab-dot"></span><span>Need help?</span></button>
+<div class="help-panel" id="help-panel" role="dialog" aria-label="Get help" aria-hidden="true">
+  <div class="hp-head"><b>We're here to help</b><button class="hp-x" id="hp-x" type="button" aria-label="Close">×</button></div>
+  <p class="hp-ctx" id="hp-ctx">A company representative will guide you through any step.</p>
+  <button class="hp-opt hp-call open-call" type="button"><span class="hc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Call, WhatsApp or Telegram · 2–4 hours</small>Request a call</span></button>
+  <a class="hp-opt" id="hp-mail" href="mailto:info@infdigital.io?subject=Help%20going%20live%20with%20Winners"><span class="hc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span><span><small>Email</small>info@infdigital.io</span></a>
+  <a class="hp-opt" href="support.html"><span class="hc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 12v4a2 2 0 0 0 2 2h1v-6H4"/></svg></span><span><small>Winners Support</small>Message the team</span></a>
+</div>
+<div class="call-modal" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-title" aria-hidden="true">
+  <div class="cm-backdrop" data-close></div>
+  <div class="cm-sheet">
+    <button class="cm-x" type="button" data-close aria-label="Close">×</button>
+    <form class="cm-form" id="call-form" novalidate>
+      <div class="cm-head">
+        <span class="cm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+        <div><p class="k" style="margin:0">Live call</p><h3 id="call-title">Request a call</h3></div>
+      </div>
+      <p class="cm-lead">Leave your number and a company representative will contact you <b>within 2–4 hours</b>, by phone, WhatsApp or Telegram, wherever you are in the world.</p>
+      <div class="cm-grid">
+        <label class="f full"><span>Full name</span><input name="name" autocomplete="name" required maxlength="80" placeholder="Your name" /></label>
+        <div class="f cb" id="cm-cb"><span id="cm-country-lbl">Country</span>
+          <div class="cb-box"><b class="cb-flag" id="cm-flag" aria-hidden="true"></b><input id="cm-country-in" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cm-list" aria-labelledby="cm-country-lbl" autocomplete="off" spellcheck="false" placeholder="Type your country" /><button class="cb-clear" id="cm-clear" type="button" aria-label="Clear country" tabindex="-1">×</button></div>
+          <ul class="cb-list" id="cm-list" role="listbox" aria-label="Countries"></ul>
+          <input type="hidden" name="country" id="cm-country" />
+        </div>
+        <label class="f"><span>Phone number</span><div class="ph"><b id="cm-dial">+1</b><input name="phone" id="cm-phone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="Phone number" /></div></label>
+        <div class="f full"><span>How can we reach you? <em>(pick any)</em></span>
+          <div class="reach" role="group" aria-label="How can we reach you">
+            <label class="rc"><input type="checkbox" name="via_call" checked /><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Phone call</span></label>
+            <label class="rc wa"><input type="checkbox" name="via_whatsapp" /><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</span></label>
+            <label class="rc tg"><input type="checkbox" name="via_telegram" /><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.1 14.8c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.7 13l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>Telegram</span></label>
+          </div>
+          <label class="tg-user" id="tg-user"><span class="at">@</span><input name="telegram" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Telegram username (optional)" /></label>
+        </div>
+        <label class="f"><span>Best time to call <em id="cm-tz"></em></span><select name="when"><option>As soon as possible</option><option>Morning (9am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–9pm)</option></select></label>
+        <label class="f"><span>What do you need help with?</span><select name="topic" id="cm-topic"><option value="Opening my FP Markets account">Opening my FP Markets account</option><option value="Verifying my account">Verifying my account</option><option value="Opening a live MT5 account or depositing">Opening a live MT5 account or depositing</option><option value="Registering for Winners Algo">Registering for Winners Algo</option><option value="Setting my copy settings">Setting my copy settings</option><option value="Stopping or changing copying">Stopping or changing copying</option><option value="Something else">Something else</option></select></label>
+        <label class="f full"><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" /></label>
+        <label class="f full"><span>Anything we should know? <em>(optional)</em></span><textarea name="notes" rows="3" maxlength="800" placeholder="For example: my verification is pending, or I can't find the server."></textarea></label>
+        <label class="chk-row full"><input type="checkbox" name="consent" required /><i></i><span>I agree to be contacted by a Winners representative about this request, by the ways I chose above. My details are used only to help me with it.</span></label>
+        <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+      <p class="cm-err" id="cm-err" role="alert"></p>
+      <button class="btn btn-gold cm-submit" type="submit"><span class="lbl">Request my call</span><span class="ar">→</span></button>
+      <p class="cm-fine">We never ask for passwords or payment details on a call. Prefer email? <a href="mailto:info@infdigital.io?subject=Help%20going%20live%20with%20Winners">info@infdigital.io</a></p>
+    </form>
+    <div class="cm-done" id="cm-done" aria-live="polite">
+      <div class="cm-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+      <h3>Request received.</h3>
+      <p id="cm-done-txt">We'll call you within 2–4 hours.</p>
+      <p class="cm-ref" id="cm-ref"></p>
+      <button class="btn btn-ghost" type="button" data-close>Back to the page</button>
+    </div>
+  </div>
+</div>
+<div class="launch" id="launch" aria-hidden="true"><span class="burst"></span><div class="card"><span class="spin"></span><span id="launch-txt">Opening FP Markets<small>in a new tab</small></span></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toast-txt"></span></div>
+<script src="sage-orb.js"></script>
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal */
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window) {
+    var ob = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ob.unobserve(e.target);} }); }, {threshold:.12, rootMargin:'0px 0px -5% 0px'});
+    rv.forEach(function(el){ ob.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+
+  /* Sage + the 40-agent consensus illustration */
+  var stage = document.getElementById('stage'), agents = document.getElementById('agents'), lines = document.getElementById('agent-lines');
+  var orb = null, nodes = [], segs = [], N = 40;
+  function sizeStage(){
+    var w = stage.clientWidth, s = Math.round(w * 0.74);
+    if (!orb) orb = new SageOrb(document.getElementById('hero-orb'), { size: s });
+    else orb.setSize(s);
+    nodes.forEach(function(n, i){
+      var a = (i / N) * Math.PI * 2 - Math.PI / 2, rx = 0.44, ry = 0.44;
+      n.style.left = (50 + Math.cos(a) * rx * 100) + '%';
+      n.style.top = (50 + Math.sin(a) * ry * 100) + '%';
+      var l = segs[i]; l.setAttribute('x1', (50 + Math.cos(a) * rx * 100) + '%'); l.setAttribute('y1', (50 + Math.sin(a) * ry * 100) + '%');
+      l.setAttribute('x2', '50%'); l.setAttribute('y2', '50%');
+    });
+  }
+  for (var i = 0; i < N; i++) {
+    var n = document.createElement('i'); agents.appendChild(n); nodes.push(n);
+    var l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); lines.appendChild(l); segs.push(l);
+  }
+  sizeStage(); window.addEventListener('resize', sizeStage);
+  var agreeEl = document.getElementById('agree'), cap = document.getElementById('stage-cap');
+  var order = nodes.map(function(_, i){ return i; });
+  function cycle(){
+    order.sort(function(){ return Math.random() - .5; });
+    var k = 0;
+    nodes.forEach(function(n, i){ n.classList.remove('on'); segs[i].classList.remove('on'); });
+    cap.classList.remove('done'); agreeEl.textContent = '0';
+    var step = setInterval(function(){
+      if (k >= N) {
+        clearInterval(step); cap.classList.add('done'); orb.charge = 0; orb.spark();
+        setTimeout(cycle, 3200); return;
+      }
+      var j = order[k++]; nodes[j].classList.add('on'); segs[j].classList.add('on');
+      agreeEl.textContent = k; orb.charge = Math.min(.9, k / N);
+    }, 110);
+  }
+  if (reduce) { nodes.forEach(function(n){ n.classList.add('on'); }); agreeEl.textContent = '40'; cap.classList.add('done'); }
+  else setTimeout(cycle, 900);
+
+  /* avatar: 40 agents orbit the gold crystal; tapping runs a consensus round */
+  var av = document.getElementById('avatar'), ring = document.getElementById('ring-agents'), cstate = document.getElementById('crystal-state'), rDots = [], rLines = [];
+  for (var r = 0; r < 40; r++) {
+    var ang = r / 40 * Math.PI * 2, x = 200 + Math.cos(ang) * 186, y = 200 + Math.sin(ang) * 186;
+    var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    ln.setAttribute('x1', x); ln.setAttribute('y1', y); ln.setAttribute('x2', 200); ln.setAttribute('y2', 190);
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r % 5 === 0 ? 5 : 3.6);
+    ring.appendChild(ln); ring.appendChild(c); rDots.push(c); rLines.push(ln);
+  }
+  var running = false;
+  function consensus(){
+    if (running) return; running = true; av.classList.remove('agree');
+    rDots.forEach(function(d, i){ d.classList.remove('on'); rLines[i].classList.remove('on'); });
+    var idx = rDots.map(function(_, i){ return i; }).sort(function(){ return Math.random() - .5; }), k = 0;
+    cstate.textContent = '0 / 40 agree';
+    var t = setInterval(function(){
+      if (k >= 40) { clearInterval(t); av.classList.add('agree'); cstate.textContent = 'Consensus reached'; burstAt(av, 26); running = false; return; }
+      var j = idx[k++]; rDots[j].classList.add('on'); rLines[j].classList.add('on'); cstate.textContent = k + ' / 40 agree';
+    }, reduce ? 0 : 45);
+  }
+  av.addEventListener('click', consensus);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(en, o){ if (en[0].isIntersecting) { consensus(); o.disconnect(); } }, { threshold: .5 }).observe(av);
+  document.getElementById('stage').addEventListener('click', function(){ orb.spark(); });
+
+
+  /* ---------- interaction layer ---------- */
+  function ripple(el, e){
+    if (reduce) return;
+    var r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.4;
+    var x = (e && e.clientX ? e.clientX : r.left + r.width / 2) - r.left, y = (e && e.clientY ? e.clientY : r.top + r.height / 2) - r.top;
+    var s = document.createElement('span'); s.className = 'ripple';
+    s.style.width = s.style.height = size + 'px'; s.style.left = x + 'px'; s.style.top = y + 'px';
+    el.appendChild(s); setTimeout(function(){ s.remove(); }, 750);
+  }
+  function burstAt(el, n){
+    if (reduce) return;
+    var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < (n || 14); i++) {
+      var p = document.createElement('i'); p.className = 'spark'; document.body.appendChild(p);
+      var a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 60, sz = 3 + Math.random() * 5;
+      p.style.width = p.style.height = sz + 'px';
+      p.animate([{ transform: 'translate(' + cx + 'px,' + cy + 'px) scale(1)', opacity: 1 },
+                 { transform: 'translate(' + (cx + Math.cos(a) * d) + 'px,' + (cy + Math.sin(a) * d - 20) + 'px) scale(.2)', opacity: 0 }],
+                { duration: 650 + Math.random() * 400, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = (function(q){ return function(){ q.remove(); }; })(p);
+    }
+  }
+  var toastEl = document.getElementById('toast'), toastT;
+  function toast(msg){ document.getElementById('toast-txt').textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200); }
+  window.__burst = burstAt;
+
+  document.addEventListener('pointerdown', function(e){
+    var el = e.target.closest('.btn,.mark,.copy,.task-h,.reset,.faq summary,.fab');
+    if (el) ripple(el, e);
+  });
+
+  /* FP Markets links: gold launch transition, the link still opens normally in a new tab */
+  var launch = document.getElementById('launch');
+  document.querySelectorAll('.fp-link').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var algoLink = a.href.indexOf('social.fpglobaltrading.com') > -1;
+      document.getElementById('launch-txt').innerHTML = (algoLink ? 'Opening Winners Algo' : 'Opening FP Markets') + '<small>in a new tab</small>';
+      launch.style.setProperty('--x', e.clientX + 'px'); launch.style.setProperty('--y', e.clientY + 'px');
+      launch.classList.remove('go'); void launch.offsetWidth; launch.classList.add('go');
+      burstAt(a, 18);
+      setTimeout(function(){ toast(algoLink ? 'Step 4 ticked off · next: set your copy settings' : 'Step 1 ticked off · next: verify your account'); }, 1500);
+    });
+  });
+
+  /* in-page buttons: smooth scroll, then the target glows */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href'), t = document.querySelector(id); if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      var glow = id === '#steps' ? document.getElementById('card-1') : id === '#guide' ? document.querySelector('.task.open') || document.querySelector('.task') : id === '#algo' ? av : id === '#help' ? document.querySelector('.help-card') : id === '#execution' ? document.querySelector('.player') : null;
+      if (glow) setTimeout(function(){ glow.classList.remove('flash-target'); void glow.offsetWidth; glow.classList.add('flash-target'); }, 650);
+    });
+  });
+
+
+  /* ---------- help: floating panel, "stuck on this step", ripples ---------- */
+  var fab = document.getElementById('fab'), panel = document.getElementById('help-panel'), ctx = document.getElementById('hp-ctx'), hpMail = document.getElementById('hp-mail');
+  var MAIL = 'mailto:info@infdigital.io?subject=';
+  function openHelp(stepN, stepName){
+    if (stepName) {
+      ctx.innerHTML = 'Stuck on <b>step ' + stepN + ': ' + stepName + '</b>? A company representative will guide you through it.';
+      hpMail.href = MAIL + encodeURIComponent('Help with step ' + stepN + ': ' + stepName);
+    } else {
+      ctx.textContent = 'A company representative will guide you through any step.';
+      hpMail.href = MAIL + encodeURIComponent('Help going live with Winners');
+    }
+    panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
+    fab.classList.add('open'); fab.setAttribute('aria-expanded', 'true');
+    burstAt(panel, 12);
+  }
+  function closeHelp(){ panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); fab.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); }
+  fab.addEventListener('click', function(){ openHelp(); });
+  document.getElementById('hp-x').addEventListener('click', closeHelp);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeHelp(); });
+  document.addEventListener('click', function(e){ if (panel.classList.contains('open') && !e.target.closest('#help-panel,#fab,.stuck')) closeHelp(); });
+  document.querySelectorAll('.stuck').forEach(function(b){
+    b.addEventListener('click', function(){ openHelp(b.dataset.stepN, b.dataset.stepName); });
+  });
+  document.querySelectorAll('.help-card,.hp-opt').forEach(function(el){
+    el.addEventListener('pointerdown', function(e){ ripple(el, e); });
+    el.addEventListener('click', function(){
+      var h = el.getAttribute('href'); if (!h) return;
+      burstAt(el, 12);
+      toast(h.indexOf('mailto:') === 0 ? 'Opening your email app\u2026' : 'Opening Winners Support\u2026');
+    });
+  });
+
+
+  /* ---------- see it trade: custom players with chapters ---------- */
+  var players = [].slice.call(document.querySelectorAll('.player'));
+  var SPEEDS = [1, 2, 4];
+  function fmt(t){ t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2); }
+  players.forEach(function(pl){
+    var v = pl.querySelector('video'), big = pl.querySelector('.pl-big'), track = pl.querySelector('.pl-track'), fill = track.querySelector('b'),
+        time = pl.querySelector('.pl-time'), speed = pl.querySelector('.pl-speed'), chips = [].slice.call(pl.querySelectorAll('.ch')),
+        now = pl.querySelector('.pl-now'), marks = JSON.parse(pl.dataset.chapters), si = 0, lastCh = -1, nowT;
+    pl._v = v;
+    /* Load the whole clip into memory so jumping to a chapter works on any server
+       (some servers, and Safari with them, restart a video from 0:00 when asked to seek). */
+    var pending = null;
+    function seekTo(t){
+      if (v.readyState >= 1) { try { v.currentTime = t; } catch (e) {} }
+      else pending = t;
+    }
+    v.addEventListener('loadedmetadata', function(){ if (pending !== null) { v.currentTime = pending; pending = null; } });
+    pl._seek = seekTo;
+    var srcUrl = v.querySelector('source').src;
+    function loadBlob(){
+      if (pl._blob) return; pl._blob = true;
+      fetch(srcUrl).then(function(r){ return r.blob(); }).then(function(bl){
+        var t = v.currentTime, wasPlaying = !v.paused, rate = v.playbackRate;
+        pending = t;
+        v.src = URL.createObjectURL(bl); v.load(); v.playbackRate = rate;
+        if (wasPlaying) v.play().catch(function(){});
+      }).catch(function(){});
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(en, o){ if (en[0].isIntersecting) { loadBlob(); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(pl);
+    else loadBlob();
+    function chapterAt(t){ var k = 0; for (var i = 0; i < marks.length; i++) if (t >= marks[i]) k = i; return k; }
+    function update(){
+      var d = v.duration || 1; fill.style.width = (v.currentTime / d * 100) + '%'; time.textContent = fmt(v.currentTime);
+      var c = chapterAt(v.currentTime);
+      if (c !== lastCh) {
+        chips.forEach(function(ch, i){ ch.classList.toggle('on', i === c); });
+        if (!v.paused && lastCh !== -1) { now.textContent = chips[c].textContent; now.classList.add('on'); clearTimeout(nowT); nowT = setTimeout(function(){ now.classList.remove('on'); }, 1600); }
+        lastCh = c;
+      }
+    }
+    function play(){ players.forEach(function(o){ if (o !== pl && o._auto) { o._v.pause(); } }); v.play().catch(function(){}); }
+    v.addEventListener('timeupdate', update); v.addEventListener('loadedmetadata', update);
+    v.addEventListener('play', function(){ pl.classList.add('playing'); });
+    v.addEventListener('pause', function(){ pl.classList.remove('playing'); });
+    big.addEventListener('click', function(e){ e.stopPropagation(); ripple(big, e); burstAt(big, 14); pl._auto = false; play(); });
+    pl.querySelector('.pl-phone').addEventListener('click', function(){ pl._auto = false; if (v.paused) play(); else v.pause(); });
+    chips.forEach(function(ch){
+      ch.addEventListener('pointerdown', function(e){ ripple(ch, e); });
+      ch.addEventListener('click', function(){ loadBlob(); seekTo(+ch.dataset.t + 0.05); lastCh = -1; pl._auto = false; play(); update(); });
+    });
+    speed.addEventListener('click', function(e){ ripple(speed, e); si = (si + 1) % SPEEDS.length; v.playbackRate = SPEEDS[si]; speed.textContent = SPEEDS[si] + '×'; toast('Playing at ' + SPEEDS[si] + '× speed'); });
+    function seek(e){ var r = track.getBoundingClientRect(); seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (v.duration || 0)); update(); }
+    track.addEventListener('pointerdown', function(e){ track.setPointerCapture(e.pointerId); seek(e); track.onpointermove = seek; });
+    track.addEventListener('pointerup', function(){ track.onpointermove = null; });
+    // start quietly when the player scrolls into view; stop when it leaves
+    if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function(en){
+      en.forEach(function(x){ if (x.isIntersecting) { if (v.paused && pl._auto !== false) { pl._auto = true; v.play().catch(function(){}); } } else if (!v.paused) v.pause(); });
+    }, { threshold: .55 }).observe(pl.querySelector('.pl-phone'));
+  });
+  document.getElementById('play-both').addEventListener('click', function(e){
+    burstAt(this, 14);
+    players.forEach(function(pl){ var m = JSON.parse(pl.dataset.chapters); pl._auto = false; pl._seek(m[2] - 1.5); pl._v.play().catch(function(){}); });
+    document.getElementById('execution').querySelector('.players').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    toast('Both trades, from Goldminer\u2019s call');
+  });
+
+
+  /* ---------- live call request → email via FormSubmit (same service as the Support page) ---------- */
+  var CALL_TO = 'https://formsubmit.co/ajax/appwinners0@gmail.com', CALL_CC = 'info@infdigital.io';
+  var CDATA = {"c":[["AF","Afghanistan",93],["AL","Albania",355],["DZ","Algeria",213],["AS","American Samoa",1],["AD","Andorra",376],["AO","Angola",244],["AI","Anguilla",1],["AG","Antigua and Barbuda",1],["AR","Argentina",54],["AM","Armenia",374],["AW","Aruba",297],["AU","Australia",61],["AT","Austria",43],["AZ","Azerbaijan",994],["BS","Bahamas",1],["BH","Bahrain",973],["BD","Bangladesh",880],["BB","Barbados",1],["BY","Belarus",375],["BE","Belgium",32],["BZ","Belize",501],["BJ","Benin",229],["BM","Bermuda",1],["BT","Bhutan",975],["BO","Bolivia",591],["BQ","Bonaire, Sint Eustatius and Saba",599],["BA","Bosnia and Herzegovina",387],["BW","Botswana",267],["BR","Brazil",55],["IO","British Indian Ocean Territory",246],["BN","Brunei Darussalam",673],["BG","Bulgaria",359],["BF","Burkina Faso",226],["BI","Burundi",257],["CV","Cabo Verde",238],["KH","Cambodia",855],["CM","Cameroon",237],["CA","Canada",1],["KY","Cayman Islands",1],["CF","Central African Republic",236],["TD","Chad",235],["CL","Chile",56],["CN","China",86],["CX","Christmas Island",61],["CC","Cocos (Keeling) Islands",61],["CO","Colombia",57],["KM","Comoros",269],["CD","Congo (DRC)",243],["CG","Congo (Republic)",242],["CK","Cook Islands",682],["CR","Costa Rica",506],["HR","Croatia",385],["CU","Cuba",53],["CW","Curaçao",599],["CY","Cyprus",357],["CZ","Czechia",420],["CI","Côte d'Ivoire",225],["DK","Denmark",45],["DJ","Djibouti",253],["DM","Dominica",1],["DO","Dominican Republic",1],["EC","Ecuador",593],["EG","Egypt",20],["SV","El Salvador",503],["GQ","Equatorial Guinea",240],["ER","Eritrea",291],["EE","Estonia",372],["SZ","Eswatini",268],["ET","Ethiopia",251],["FK","Falkland Islands (Malvinas)",500],["FO","Faroe Islands",298],["FJ","Fiji",679],["FI","Finland",358],["FR","France",33],["GF","French Guiana",594],["PF","French Polynesia",689],["GA","Gabon",241],["GM","Gambia",220],["GE","Georgia",995],["DE","Germany",49],["GH","Ghana",233],["GI","Gibraltar",350],["GR","Greece",30],["GL","Greenland",299],["GD","Grenada",1],["GP","Guadeloupe",590],["GU","Guam",1],["GT","Guatemala",502],["GG","Guernsey",44],["GN","Guinea",224],["GW","Guinea-Bissau",245],["GY","Guyana",592],["HT","Haiti",509],["VA","Holy See (Vatican City State)",39],["HN","Honduras",504],["HK","Hong Kong",852],["HU","Hungary",36],["IS","Iceland",354],["IN","India",91],["ID","Indonesia",62],["IR","Iran",98],["IQ","Iraq",964],["IE","Ireland",353],["IM","Isle of Man",44],["IL","Israel",972],["IT","Italy",39],["JM","Jamaica",1],["JP","Japan",81],["JE","Jersey",44],["JO","Jordan",962],["KZ","Kazakhstan",7],["KE","Kenya",254],["KI","Kiribati",686],["KW","Kuwait",965],["KG","Kyrgyzstan",996],["LA","Laos",856],["LV","Latvia",371],["LB","Lebanon",961],["LS","Lesotho",266],["LR","Liberia",231],["LY","Libya",218],["LI","Liechtenstein",423],["LT","Lithuania",370],["LU","Luxembourg",352],["MO","Macao",853],["MG","Madagascar",261],["MW","Malawi",265],["MY","Malaysia",60],["MV","Maldives",960],["ML","Mali",223],["MT","Malta",356],["MH","Marshall Islands",692],["MQ","Martinique",596],["MR","Mauritania",222],["MU","Mauritius",230],["YT","Mayotte",262],["MX","Mexico",52],["FM","Micronesia",691],["MD","Moldova",373],["MC","Monaco",377],["MN","Mongolia",976],["ME","Montenegro",382],["MS","Montserrat",1],["MA","Morocco",212],["MZ","Mozambique",258],["MM","Myanmar",95],["NA","Namibia",264],["NR","Nauru",674],["NP","Nepal",977],["NL","Netherlands",31],["NC","New Caledonia",687],["NZ","New Zealand",64],["NI","Nicaragua",505],["NE","Niger",227],["NG","Nigeria",234],["NU","Niue",683],["NF","Norfolk Island",672],["KP","North Korea",850],["MK","North Macedonia",389],["MP","Northern Mariana Islands",1],["NO","Norway",47],["OM","Oman",968],["PK","Pakistan",92],["PW","Palau",680],["PS","Palestine",970],["PA","Panama",507],["PG","Papua New Guinea",675],["PY","Paraguay",595],["PE","Peru",51],["PH","Philippines",63],["PL","Poland",48],["PT","Portugal",351],["PR","Puerto Rico",1],["QA","Qatar",974],["RO","Romania",40],["RU","Russia",7],["RW","Rwanda",250],["RE","Réunion",262],["BL","Saint Barthélemy",590],["SH","Saint Helena, Ascension and Tristan da Cunha",290],["KN","Saint Kitts and Nevis",1],["LC","Saint Lucia",1],["MF","Saint Martin (French part)",590],["PM","Saint Pierre and Miquelon",508],["VC","Saint Vincent and the Grenadines",1],["WS","Samoa",685],["SM","San Marino",378],["ST","Sao Tome and Principe",239],["SA","Saudi Arabia",966],["SN","Senegal",221],["RS","Serbia",381],["SC","Seychelles",248],["SL","Sierra Leone",232],["SG","Singapore",65],["SX","Sint Maarten (Dutch part)",1],["SK","Slovakia",421],["SI","Slovenia",386],["SB","Solomon Islands",677],["SO","Somalia",252],["ZA","South Africa",27],["KR","South Korea",82],["SS","South Sudan",211],["ES","Spain",34],["LK","Sri Lanka",94],["SD","Sudan",249],["SR","Suriname",597],["SJ","Svalbard and Jan Mayen",47],["SE","Sweden",46],["CH","Switzerland",41],["SY","Syria",963],["TW","Taiwan",886],["TJ","Tajikistan",992],["TZ","Tanzania",255],["TH","Thailand",66],["TL","Timor-Leste",670],["TG","Togo",228],["TK","Tokelau",690],["TO","Tonga",676],["TT","Trinidad and Tobago",1],["TN","Tunisia",216],["TR","Turkey",90],["TM","Turkmenistan",993],["TC","Turks and Caicos Islands",1],["TV","Tuvalu",688],["UG","Uganda",256],["UA","Ukraine",380],["AE","United Arab Emirates",971],["GB","United Kingdom",44],["US","United States",1],["UY","Uruguay",598],["UZ","Uzbekistan",998],["VU","Vanuatu",678],["VE","Venezuela",58],["VN","Vietnam",84],["VG","Virgin Islands, British",1],["VI","Virgin Islands, U.S.",1],["WF","Wallis and Futuna",681],["EH","Western Sahara",212],["YE","Yemen",967],["ZM","Zambia",260],["ZW","Zimbabwe",263],["AX","Åland Islands",358]],"tz":{"Europe/Andorra":"AD","Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","America/Anguilla":"AI","Europe/Tirane":"AL","Asia/Yerevan":"AM","Africa/Luanda":"AO","Antarctica/McMurdo":"AQ","Antarctica/Casey":"AQ","Antarctica/Davis":"AQ","Antarctica/DumontDUrville":"AQ","Antarctica/Mawson":"AQ","Antarctica/Palmer":"AQ","Antarctica/Rothera":"AQ","Antarctica/Syowa":"AQ","Antarctica/Troll":"AQ","Antarctica/Vostok":"AQ","America/Argentina/Buenos_Aires":"AR","America/Argentina/Cordoba":"AR","America/Argentina/Salta":"AR","America/Argentina/Jujuy":"AR","America/Argentina/Tucuman":"AR","America/Argentina/Catamarca":"AR","America/Argentina/La_Rioja":"AR","America/Argentina/San_Juan":"AR","America/Argentina/Mendoza":"AR","America/Argentina/San_Luis":"AR","America/Argentina/Rio_Gallegos":"AR","America/Argentina/Ushuaia":"AR","Pacific/Pago_Pago":"AS","Europe/Vienna":"AT","Australia/Lord_Howe":"AU","Antarctica/Macquarie":"AU","Australia/Hobart":"AU","Australia/Melbourne":"AU","Australia/Sydney":"AU","Australia/Broken_Hill":"AU","Australia/Brisbane":"AU","Australia/Lindeman":"AU","Australia/Adelaide":"AU","Australia/Darwin":"AU","Australia/Perth":"AU","Australia/Eucla":"AU","America/Aruba":"AW","Europe/Mariehamn":"AX","Asia/Baku":"AZ","Europe/Sarajevo":"BA","America/Barbados":"BB","Asia/Dhaka":"BD","Europe/Brussels":"BE","Africa/Ouagadougou":"BF","Europe/Sofia":"BG","Asia/Bahrain":"BH","Africa/Bujumbura":"BI","Africa/Porto-Novo":"BJ","America/St_Barthelemy":"BL","Atlantic/Bermuda":"BM","Asia/Brunei":"BN","America/La_Paz":"BO","America/Kralendijk":"BQ","America/Noronha":"BR","America/Belem":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Araguaina":"BR","America/Maceio":"BR","America/Bahia":"BR","America/Sao_Paulo":"BR","America/Campo_Grande":"BR","America/Cuiaba":"BR","America/Santarem":"BR","America/Porto_Velho":"BR","America/Boa_Vista":"BR","America/Manaus":"BR","America/Eirunepe":"BR","America/Rio_Branco":"BR","America/Nassau":"BS","Asia/Thimphu":"BT","Africa/Gaborone":"BW","Europe/Minsk":"BY","America/Belize":"BZ","America/St_Johns":"CA","America/Halifax":"CA","America/Glace_Bay":"CA","America/Moncton":"CA","America/Goose_Bay":"CA","America/Blanc-Sablon":"CA","America/Toronto":"CA","America/Iqaluit":"CA","America/Atikokan":"CA","America/Winnipeg":"CA","America/Resolute":"CA","America/Rankin_Inlet":"CA","America/Regina":"CA","America/Swift_Current":"CA","America/Edmonton":"CA","America/Cambridge_Bay":"CA","America/Inuvik":"CA","America/Vancouver":"CA","America/Creston":"CA","America/Dawson_Creek":"CA","America/Fort_Nelson":"CA","America/Whitehorse":"CA","America/Dawson":"CA","Indian/Cocos":"CC","Africa/Kinshasa":"CD","Africa/Lubumbashi":"CD","Africa/Bangui":"CF","Africa/Brazzaville":"CG","Europe/Zurich":"CH","Africa/Abidjan":"CI","Pacific/Rarotonga":"CK","America/Santiago":"CL","America/Coyhaique":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL","Africa/Douala":"CM","Asia/Shanghai":"CN","Asia/Urumqi":"CN","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","Atlantic/Cape_Verde":"CV","America/Curacao":"CW","Indian/Christmas":"CX","Asia/Nicosia":"CY","Asia/Famagusta":"CY","Europe/Prague":"CZ","Europe/Berlin":"DE","Europe/Busingen":"DE","Africa/Djibouti":"DJ","Europe/Copenhagen":"DK","America/Dominica":"DM","America/Santo_Domingo":"DO","Africa/Algiers":"DZ","America/Guayaquil":"EC","Pacific/Galapagos":"EC","Europe/Tallinn":"EE","Africa/Cairo":"EG","Africa/El_Aaiun":"EH","Africa/Asmara":"ER","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Africa/Addis_Ababa":"ET","Europe/Helsinki":"FI","Pacific/Fiji":"FJ","Atlantic/Stanley":"FK","Pacific/Chuuk":"FM","Pacific/Pohnpei":"FM","Pacific/Kosrae":"FM","Atlantic/Faroe":"FO","Europe/Paris":"FR","Africa/Libreville":"GA","Europe/London":"GB","America/Grenada":"GD","Asia/Tbilisi":"GE","America/Cayenne":"GF","Europe/Guernsey":"GG","Africa/Accra":"GH","Europe/Gibraltar":"GI","America/Nuuk":"GL","America/Danmarkshavn":"GL","America/Scoresbysund":"GL","America/Thule":"GL","Africa/Banjul":"GM","Africa/Conakry":"GN","America/Guadeloupe":"GP","Africa/Malabo":"GQ","Europe/Athens":"GR","Atlantic/South_Georgia":"GS","America/Guatemala":"GT","Pacific/Guam":"GU","Africa/Bissau":"GW","America/Guyana":"GY","Asia/Hong_Kong":"HK","America/Tegucigalpa":"HN","Europe/Zagreb":"HR","America/Port-au-Prince":"HT","Europe/Budapest":"HU","Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Europe/Dublin":"IE","Asia/Jerusalem":"IL","Europe/Isle_of_Man":"IM","Asia/Kolkata":"IN","Indian/Chagos":"IO","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Atlantic/Reykjavik":"IS","Europe/Rome":"IT","Europe/Jersey":"JE","America/Jamaica":"JM","Asia/Amman":"JO","Asia/Tokyo":"JP","Africa/Nairobi":"KE","Asia/Bishkek":"KG","Asia/Phnom_Penh":"KH","Pacific/Tarawa":"KI","Pacific/Kanton":"KI","Pacific/Kiritimati":"KI","Indian/Comoro":"KM","America/St_Kitts":"KN","Asia/Pyongyang":"KP","Asia/Seoul":"KR","Asia/Kuwait":"KW","America/Cayman":"KY","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Qostanay":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Vientiane":"LA","Asia/Beirut":"LB","America/St_Lucia":"LC","Europe/Vaduz":"LI","Asia/Colombo":"LK","Africa/Monrovia":"LR","Africa/Maseru":"LS","Europe/Vilnius":"LT","Europe/Luxembourg":"LU","Europe/Riga":"LV","Africa/Tripoli":"LY","Africa/Casablanca":"MA","Europe/Monaco":"MC","Europe/Chisinau":"MD","Europe/Podgorica":"ME","America/Marigot":"MF","Indian/Antananarivo":"MG","Pacific/Majuro":"MH","Pacific/Kwajalein":"MH","Europe/Skopje":"MK","Africa/Bamako":"ML","Asia/Yangon":"MM","Asia/Ulaanbaatar":"MN","Asia/Hovd":"MN","Asia/Macau":"MO","Pacific/Saipan":"MP","America/Martinique":"MQ","Africa/Nouakchott":"MR","America/Montserrat":"MS","Europe/Malta":"MT","Indian/Mauritius":"MU","Indian/Maldives":"MV","Africa/Blantyre":"MW","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Africa/Maputo":"MZ","Africa/Windhoek":"NA","Pacific/Noumea":"NC","Africa/Niamey":"NE","Pacific/Norfolk":"NF","Africa/Lagos":"NG","America/Managua":"NI","Europe/Amsterdam":"NL","Europe/Oslo":"NO","Asia/Kathmandu":"NP","Pacific/Nauru":"NR","Pacific/Niue":"NU","Pacific/Auckland":"NZ","Pacific/Chatham":"NZ","Asia/Muscat":"OM","America/Panama":"PA","America/Lima":"PE","Pacific/Tahiti":"PF","Pacific/Marquesas":"PF","Pacific/Gambier":"PF","Pacific/Port_Moresby":"PG","Pacific/Bougainville":"PG","Asia/Manila":"PH","Asia/Karachi":"PK","Europe/Warsaw":"PL","America/Miquelon":"PM","Pacific/Pitcairn":"PN","America/Puerto_Rico":"PR","Asia/Gaza":"PS","Asia/Hebron":"PS","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Pacific/Palau":"PW","America/Asuncion":"PY","Asia/Qatar":"QA","Indian/Reunion":"RE","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Kaliningrad":"RU","Europe/Moscow":"RU","Europe/Kirov":"RU","Europe/Volgograd":"RU","Europe/Astrakhan":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Samara":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Khandyga":"RU","Asia/Vladivostok":"RU","Asia/Ust-Nera":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Srednekolymsk":"RU","Asia/Kamchatka":"RU","Asia/Anadyr":"RU","Europe/Simferopol":"UA","Europe/Kyiv":"UA","Africa/Kigali":"RW","Asia/Riyadh":"SA","Pacific/Guadalcanal":"SB","Indian/Mahe":"SC","Africa/Khartoum":"SD","Europe/Stockholm":"SE","Asia/Singapore":"SG","Atlantic/St_Helena":"SH","Europe/Ljubljana":"SI","Arctic/Longyearbyen":"SJ","Europe/Bratislava":"SK","Africa/Freetown":"SL","Europe/San_Marino":"SM","Africa/Dakar":"SN","Africa/Mogadishu":"SO","America/Paramaribo":"SR","Africa/Juba":"SS","Africa/Sao_Tome":"ST","America/El_Salvador":"SV","America/Lower_Princes":"SX","Asia/Damascus":"SY","Africa/Mbabane":"SZ","America/Grand_Turk":"TC","Africa/Ndjamena":"TD","Indian/Kerguelen":"TF","Africa/Lome":"TG","Asia/Bangkok":"TH","Asia/Dushanbe":"TJ","Pacific/Fakaofo":"TK","Asia/Dili":"TL","Asia/Ashgabat":"TM","Africa/Tunis":"TN","Pacific/Tongatapu":"TO","Europe/Istanbul":"TR","America/Port_of_Spain":"TT","Pacific/Funafuti":"TV","Asia/Taipei":"TW","Africa/Dar_es_Salaam":"TZ","Africa/Kampala":"UG","Pacific/Midway":"UM","Pacific/Wake":"UM","America/New_York":"US","America/Detroit":"US","America/Kentucky/Louisville":"US","America/Kentucky/Monticello":"US","America/Indiana/Indianapolis":"US","America/Indiana/Vincennes":"US","America/Indiana/Winamac":"US","America/Indiana/Marengo":"US","America/Indiana/Petersburg":"US","America/Indiana/Vevay":"US","America/Chicago":"US","America/Indiana/Tell_City":"US","America/Indiana/Knox":"US","America/Menominee":"US","America/North_Dakota/Center":"US","America/North_Dakota/New_Salem":"US","America/North_Dakota/Beulah":"US","America/Denver":"US","America/Boise":"US","America/Phoenix":"US","America/Los_Angeles":"US","America/Anchorage":"US","America/Juneau":"US","America/Sitka":"US","America/Metlakatla":"US","America/Yakutat":"US","America/Nome":"US","America/Adak":"US","Pacific/Honolulu":"US","America/Montevideo":"UY","Asia/Samarkand":"UZ","Asia/Tashkent":"UZ","Europe/Vatican":"VA","America/St_Vincent":"VC","America/Caracas":"VE","America/Tortola":"VG","America/St_Thomas":"VI","Asia/Ho_Chi_Minh":"VN","Pacific/Efate":"VU","Pacific/Wallis":"WF","Pacific/Apia":"WS","Asia/Aden":"YE","Indian/Mayotte":"YT","Africa/Johannesburg":"ZA","Africa/Lusaka":"ZM","Africa/Harare":"ZW"}};
+  var modal = document.getElementById('call-modal'), cform = document.getElementById('call-form'),
+      dialEl = document.getElementById('cm-dial'), phoneEl = document.getElementById('cm-phone'), topicEl = document.getElementById('cm-topic'),
+      errEl = document.getElementById('cm-err'), lastFocus = null;
+  function flag(cc){ return cc.replace(/./g, function(ch){ return String.fromCodePoint(127397 + ch.charCodeAt(0)); }); }
+
+  /* searchable country picker: type "Un" → every country containing "un", best matches first; also "962" or "+44" */
+  var MAIN = ["AC","AD","AE","AF","AL","AM","AO","AR","AT","AU","AW","AZ","BA","BD","BE","BF","BG","BH","BI","BJ","BN","BO","BR","BT","BW","BY","BZ","CD","CF","CG","CH","CI","CK","CL","CM","CN","CO","CR","CU","CV","CW","CY","CZ","DE","DJ","DK","DZ","EC","EE","EG","ER","ES","ET","FI","FJ","FK","FM","FO","FR","GA","GB","GE","GF","GH","GI","GL","GM","GN","GP","GQ","GR","GT","GW","GY","HK","HN","HR","HT","HU","ID","IE","IL","IN","IO","IQ","IR","IS","IT","JO","JP","KE","KG","KH","KI","KM","KP","KR","KW","LA","LB","LI","LK","LR","LS","LT","LU","LV","LY","MA","MC","MD","ME","MG","MH","MK","ML","MM","MN","MO","MQ","MR","MT","MU","MV","MW","MX","MY","MZ","NA","NC","NE","NF","NG","NI","NL","NO","NP","NR","NU","NZ","OM","PA","PE","PF","PG","PH","PK","PL","PM","PS","PT","PW","PY","QA","RE","RO","RS","RU","RW","SA","SB","SC","SD","SE","SG","SH","SI","SK","SL","SM","SN","SO","SR","SS","ST","SV","SY","SZ","TD","TG","TH","TJ","TK","TL","TM","TN","TO","TR","TV","TW","TZ","UA","UG","US","UY","UZ","VE","VN","VU","WF","WS","XK","YE","ZA","ZM","ZW"];
+  var COUNTRIES = CDATA.c.map(function(r){ return { iso: r[0], name: r[1], dial: String(r[2]), flag: flag(r[0]), main: MAIN.indexOf(r[0]) > -1 }; });
+  var cb = document.getElementById('cm-cb'), cin = document.getElementById('cm-country-in'), clist = document.getElementById('cm-list'),
+      cflag = document.getElementById('cm-flag'), chid = document.getElementById('cm-country'), cclear = document.getElementById('cm-clear');
+  var csel = { value: '', set: null }, matches = [], act = -1;
+  function cbNorm(t){ return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function cbEsc(t){ return t.replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cbHl(name, q){
+    if (!q) return cbEsc(name);
+    var i = cbNorm(name).indexOf(q); if (i < 0) return cbEsc(name);
+    return cbEsc(name.slice(0, i)) + '<mark>' + cbEsc(name.slice(i, i + q.length)) + '</mark>' + cbEsc(name.slice(i + q.length));
+  }
+  function cbFilter(raw){
+    var q = cbNorm(raw.trim()), d = q.replace(/[^0-9]/g, '');
+    if (!q) return COUNTRIES.slice();
+    if (/^\+?[0-9]+$/.test(q)) return COUNTRIES.filter(function(c){ return c.dial.indexOf(d) === 0; }).sort(function(a, b){ return a.dial.length - b.dial.length || (b.main - a.main) || a.name.localeCompare(b.name); });
+    var out = [];
+    COUNTRIES.forEach(function(c){
+      var n = cbNorm(c.name), i = n.indexOf(q), score = -1;
+      if (n.indexOf(q) === 0) score = 0;
+      else if (new RegExp('\\b' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(n)) score = 1;
+      else if (i > -1) score = 2;
+      else if (c.iso.toLowerCase() === q) score = 0;
+      if (score > -1) out.push([score, c]);
+    });
+    return out.sort(function(a, b){ return a[0] - b[0] || a[1].name.localeCompare(b[1].name); }).map(function(x){ return x[1]; });
+  }
+  function cbRender(raw){
+    matches = cbFilter(raw); act = matches.length ? 0 : -1;
+    var q = cbNorm(raw.trim());
+    if (!matches.length) { clist.innerHTML = '<li class="none">No country matches \u201c' + cbEsc(raw.trim()) + '\u201d</li>'; return; }
+    clist.innerHTML = matches.map(function(c, i){
+      return '<li role="option" id="cmo-' + c.iso + '" data-i="' + i + '" aria-selected="' + (c.iso === csel.value) + '" class="' + (i === act ? 'act' : '') + '"><span class="fl">' + c.flag + '</span><span class="nm">' + cbHl(c.name, /^\+?[0-9]+$/.test(q) ? '' : q) + '</span><span class="dc">+' + c.dial + '</span></li>';
+    }).join('');
+    cin.setAttribute('aria-activedescendant', 'cmo-' + matches[0].iso);
+  }
+  function cbOpen(){ cb.classList.add('open'); cin.setAttribute('aria-expanded', 'true'); }
+  function cbClose(){ cb.classList.remove('open'); cin.setAttribute('aria-expanded', 'false'); }
+  function cbMove(k){
+    if (!matches.length) return;
+    act = (act + k + matches.length) % matches.length;
+    [].forEach.call(clist.children, function(li, i){ li.classList.toggle('act', i === act); });
+    var el = clist.children[act]; if (el) { el.scrollIntoView({ block: 'nearest' }); cin.setAttribute('aria-activedescendant', el.id); }
+  }
+  function cbChoose(c, quiet){
+    csel.value = c.iso; csel.set = c; chid.value = c.iso;
+    cin.value = c.name; cflag.textContent = c.flag; cb.classList.add('has-value');
+    dialEl.textContent = '+' + c.dial; cbClose();
+    var w = cb; w.classList.remove('bad');
+    if (!quiet && dialEl.animate) dialEl.animate([{ transform: 'scale(1.3)', color: '#fff' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  cin.addEventListener('focus', function(){ cin.select(); cbRender(''); cbOpen(); });
+  cin.addEventListener('input', function(){ cb.classList.toggle('has-value', !!cin.value); cflag.textContent = ''; csel.value = ''; chid.value = ''; cbRender(cin.value); cbOpen(); errEl.textContent = ''; });
+  cin.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!cb.classList.contains('open')) { cbRender(cin.value); cbOpen(); } else cbMove(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); cbMove(-1); }
+    else if (e.key === 'Enter') { if (cb.classList.contains('open') && matches[act]) { e.preventDefault(); cbChoose(matches[act]); phoneEl.focus(); } }
+    else if (e.key === 'Escape') { if (cb.classList.contains('open')) { e.stopPropagation(); cbClose(); } }
+    else if (e.key === 'Tab') { if (cb.classList.contains('open') && cin.value.trim() && matches[act]) cbChoose(matches[act]); cbClose(); }
+  });
+  clist.addEventListener('pointerdown', function(e){ e.preventDefault(); });   // keep focus in the input while picking
+  clist.addEventListener('click', function(e){ var li = e.target.closest('li[data-i]'); if (!li) return; cbChoose(matches[+li.dataset.i]); phoneEl.focus(); });
+  cin.addEventListener('blur', function(){ setTimeout(function(){
+    cbClose();
+    if (!csel.value && cin.value.trim()) { var m = cbFilter(cin.value); if (m.length === 1 || (m[0] && cbNorm(m[0].name) === cbNorm(cin.value.trim()))) cbChoose(m[0], true); }
+    if (csel.set && cin.value !== csel.set.name && !csel.value) {}
+  }, 120); });
+  cclear.addEventListener('click', function(){ cin.value = ''; csel.value = ''; chid.value = ''; cflag.textContent = ''; cb.classList.remove('has-value'); cin.focus(); });
+
+  var userTz = ''; try { userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var guess = CDATA.tz[userTz] || ((navigator.language || '').split('-')[1] || '').toUpperCase();
+  var cbStart = COUNTRIES.filter(function(c){ return c.iso === guess; })[0] || COUNTRIES.filter(function(c){ return c.iso === 'AE'; })[0];
+  cbChoose(cbStart, true);
+
+  /* Telegram username box appears when Telegram is chosen */
+  var tgBox = document.getElementById('tg-user');
+  cform.telegram.addEventListener('input', function(){ this.value = this.value.replace(/^@+/, '').replace(/\s/g, ''); });
+  cform.via_telegram.addEventListener('change', function(){ tgBox.classList.toggle('on', this.checked); if (this.checked) tgBox.querySelector('input').focus(); });
+  [].forEach.call(cform.querySelectorAll('.rc input'), function(x){ x.addEventListener('change', function(){ errEl.textContent = ''; if (x.checked) burstAt(x.nextElementSibling, 8); }); });
+  document.getElementById('cm-tz').textContent = userTz ? '(your time, ' + userTz.replace(/_/g, ' ') + ')' : '(your local time)';
+  var topicMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5 };
+  function openCall(stepN){
+    lastFocus = document.activeElement;
+    if (stepN && topicMap[stepN] != null) topicEl.selectedIndex = topicMap[stepN];
+    modal.classList.remove('done'); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
+    closeHelp();
+    setTimeout(function(){ var n = cform.querySelector('[name=name]'); n && n.focus({ preventScroll: true }); }, 350);
+  }
+  function closeCall(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  var helpStep = null;
+  document.querySelectorAll('.stuck').forEach(function(b){ b.addEventListener('click', function(){ helpStep = b.dataset.stepN; }); });
+  fab.addEventListener('click', function(){ helpStep = null; });
+  document.querySelectorAll('.open-call').forEach(function(b){
+    b.addEventListener('pointerdown', function(e){ ripple(b, e); });
+    b.addEventListener('click', function(e){ e.preventDefault(); burstAt(b, 14); openCall(b.closest('#help-panel') ? helpStep : null); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click', closeCall); });
+  document.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeCall();
+    if (e.key === 'Tab') {   // keep focus inside the dialog
+      var f = [].slice.call(modal.querySelectorAll('button,input:not(.honey),select,textarea,a[href]')).filter(function(el){ return el.offsetParent !== null; });
+      if (!f.length) return; var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  phoneEl.addEventListener('input', function(){ phoneEl.value = phoneEl.value.replace(/[^0-9 ()\-]/g, ''); });
+  cform.querySelectorAll('input,select,textarea').forEach(function(el){ el.addEventListener('input', function(){ var w = el.closest('.f,.chk-row'); w && w.classList.remove('bad'); errEl.textContent = ''; }); });
+  function bad(el, msg){ var w = el.closest('.f,.chk-row'); if (w) { w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); } errEl.textContent = msg; el.focus(); return false; }
+  function validate(){
+    var name = cform.name.value.trim(), digits = phoneEl.value.replace(/\D/g, '');
+    if (name.length < 2) return bad(cform.name, 'Please enter your name.');
+    if (!csel.value) { cin.focus(); cbRender(cin.value); cbOpen(); return bad(cin, 'Please choose your country from the list.'); }
+    if (digits.length < 5 || digits.length > 15) return bad(phoneEl, 'Please enter a valid phone number, without the country code.');
+    var em = cform.email.value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return bad(cform.email, 'That email address doesn\u2019t look right.');
+    if (!cform.via_call.checked && !cform.via_whatsapp.checked && !cform.via_telegram.checked) return bad(cform.via_call, 'Please choose at least one way for us to reach you.');
+    var tg = cform.telegram.value.trim().replace(/^@/, ''); if (cform.via_telegram.checked && tg && !/^[A-Za-z0-9_]{4,32}$/.test(tg)) return bad(cform.telegram, 'That Telegram username doesn\u2019t look right.');
+    if (!cform.consent.checked) return bad(cform.consent, 'Please tick the box so we can contact you.');
+    return true;
+  }
+  cform.addEventListener('submit', function(e){
+    e.preventDefault(); errEl.textContent = '';
+    if (!validate()) return;
+    var opt = { dataset: { dial: csel.set.dial, name: csel.set.name } }, dial = opt.dataset.dial, local = phoneEl.value.trim(), digits = local.replace(/\D/g, '');
+    var intl = '+' + dial + ' ' + (digits.charAt(0) === '0' && dial !== '39' ? digits.slice(1) : digits);
+    var btn = cform.querySelector('.cm-submit'), lbl = btn.querySelector('.lbl');
+    btn.disabled = true; btn.classList.add('sending'); lbl.textContent = 'Sending\u2026';
+    var nowLocal = ''; try { nowLocal = new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch (x) { nowLocal = new Date().toString(); }
+    var payload = {
+      _subject: '\ud83d\udcde Call request: ' + cform.name.value.trim() + ' (' + opt.dataset.name + ') \u2014 call within 2\u20134 hours',
+      _template: 'table', _captcha: 'false', _cc: CALL_CC, _honey: cform._honey.value,
+      'Name': cform.name.value.trim(),
+      'Phone (international)': intl,
+      'Phone as typed': local,
+      'Country': opt.dataset.name + ' (+' + dial + ')',
+      'Reach me by': [cform.via_call.checked && 'Phone call', cform.via_whatsapp.checked && 'WhatsApp', cform.via_telegram.checked && 'Telegram'].filter(Boolean).join(' + '),
+      'Telegram username': cform.via_telegram.checked ? (cform.telegram.value.trim() ? '@' + cform.telegram.value.trim().replace(/^@/, '') : '(not given, use the phone number)') : '\u2014',
+      'WhatsApp link': cform.via_whatsapp.checked ? 'https://wa.me/' + intl.replace(/\D/g, '') : '\u2014',
+      'Best time to call': cform.when.value + ' \u2014 caller\u2019s time zone: ' + (userTz || 'unknown'),
+      'Needs help with': topicEl.value,
+      'Email': cform.email.value.trim() || '(not given)',
+      'Notes': cform.notes.value.trim() || '(none)',
+      'Setup progress on this device': Object.keys(state).filter(function(k){ return state[k]; }).sort().join(', ') || 'none ticked',
+      'Requested at (caller\u2019s clock)': nowLocal,
+      'Requested at (UTC)': new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
+      'Call back by (UTC, 4 hours)': new Date(Date.now() + 4 * 3600e3).toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
+      'Page': location.href
+    };
+    if (cform.email.value.trim()) payload._replyto = cform.email.value.trim();
+    fetch(CALL_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'failed');
+        var ways = [cform.via_call.checked && 'call you', cform.via_whatsapp.checked && 'message you on WhatsApp', cform.via_telegram.checked && 'message you on Telegram'].filter(Boolean);
+        var waysTxt = ways.length > 1 ? ways.slice(0, -1).join(', ') + ' or ' + ways[ways.length - 1] : ways[0];
+        document.getElementById('cm-done-txt').innerHTML = 'We\u2019ll ' + waysTxt + ' on <b>' + intl + '</b> within <b>2\u20134 hours</b>.';
+        document.getElementById('cm-ref').textContent = 'Request sent ' + nowLocal;
+        modal.classList.add('done'); burstAt(modal.querySelector('.cm-check'), 34);
+        toast('Call request sent');
+      })
+      .catch(function(){
+        errEl.innerHTML = 'Something went wrong sending your request. Please try again, or email <a href="mailto:info@infdigital.io" style="color:#f7c863">info@infdigital.io</a>.';
+      })
+      .then(function(){ btn.disabled = false; btn.classList.remove('sending'); lbl.textContent = 'Request my call'; });
+  });
+
+  /* setup guide: progress saved on this device */
+  var KEY = 'winners-go-live-v1', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var tasks = [].slice.call(document.querySelectorAll('.task'));
+  var titles = {
+    0: ['Let’s start with step 1', 'Open your FP Markets account through Winners.'],
+    1: ['Account opened', 'Next, verify it in FP Markets’ client portal.'],
+    2: ['Verified', 'Next, open a live MT5 account and deposit at least $100.'],
+    3: ['Funded', 'Next, open the Winners Algo link and register.'],
+    4: ['Registered', 'Next, set your copy settings.'],
+    5: ['Almost there', 'Remember you can stop any time.'],
+    6: ['All set', 'Goldminer’s trades are copied to your account automatically.']
+  };
+  function render(){
+    var done = 0;
+    tasks.forEach(function(t){ var on = !!state[t.dataset.i]; t.classList.toggle('done', on); t.querySelectorAll('.mark').forEach(function(m){ m.textContent = on ? 'Done ✓ · undo' : 'Mark as done'; }); if (on) done++; });
+    document.getElementById('ring-n').textContent = done + '/6';
+    document.getElementById('ring-fg').style.strokeDashoffset = 276.46 * (1 - done / 6);
+    var t = titles[done] || titles[0];
+    document.getElementById('prog-title').textContent = t[0];
+    document.getElementById('prog-sub').textContent = t[1];
+    document.getElementById('card-1').classList.toggle('is-done', !!state[1]);
+    document.getElementById('card-2').classList.toggle('is-done', !!state[4]);
+  }
+  function openTask(t, open){
+    t.classList.toggle('open', open);
+    t.querySelector('.task-h').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function openNext(){
+    var next = tasks.filter(function(t){ return !state[t.dataset.i]; })[0];
+    tasks.forEach(function(t){ openTask(t, t === next); });
+  }
+  tasks.forEach(function(t){
+    t.querySelector('.task-h').addEventListener('click', function(){ openTask(t, !t.classList.contains('open')); });
+    t.querySelectorAll('.mark').forEach(function(m){
+      m.addEventListener('click', function(){
+        var i = t.dataset.i; state[i] = !state[i]; save(); render();
+        if (state[i]) {
+          burstAt(t.querySelector('.chk'), 16); t.classList.remove('just-done'); void t.offsetWidth; t.classList.add('just-done');
+          var rg = document.querySelector('.ring'); rg.classList.remove('pulse'); void rg.offsetWidth; rg.classList.add('pulse');
+          var cnt = Object.keys(state).filter(function(k){ return state[k]; }).length;
+          toast(cnt === 6 ? 'All six steps done. You\u2019re set up.' : 'Step ' + i + ' done · ' + cnt + ' of 6');
+          if (cnt === 6) burstAt(document.querySelector('.ring'), 40);
+          setTimeout(openNext, 450);
+        }
+      });
+    });
+  });
+  document.querySelectorAll('.fp-link').forEach(function(a){
+    a.addEventListener('click', function(){ var s = a.dataset.step; if (s && !state[s]) { state[s] = true; save(); render(); setTimeout(openNext, 600); } });
+  });
+  document.getElementById('reset').addEventListener('click', function(){ state = {}; save(); render(); openNext(); toast('Progress cleared'); });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt = b.getAttribute('data-copy'), small = b.querySelector('small');
+      function ok(){ small.textContent = 'Copied'; burstAt(b, 10); toast((txt.indexOf('@') > -1 ? 'Email copied: ' : 'Server name copied: ') + txt); setTimeout(function(){ small.textContent = 'Copy'; }, 1600); }
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
+    });
+  });
+  render(); openNext();
+})();
+</script>
+</body>
+</html>
